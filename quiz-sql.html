@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn SQL – Navy Edition</title>
+
+
+<style>
+:root{
+  --bg:#f4f6f9;--panel:#fff;--ink:#14213d;--muted:#5b6478;--line:#dde2ea;
+  --navy:#0b2545;--accent:#1d6fd8;--ok:#1a8f4c;--bad:#c0392b;--code:#0f1b2d;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1420;--panel:#152033;--ink:#e7ecf4;--muted:#9aa6bb;--line:#26344c;--navy:#07172e;--accent:#5aa2ff;--ok:#3cc47a;--bad:#ff6b5b;--code:#0a111d;}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}
+header .sub{opacity:.75;font-size:14px}
+.bar{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px}
+.progress{width:140px;height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden}
+.progress i{display:block;height:100%;background:#4fd18b;width:0;transition:width .3s}
+.wrap{display:grid;grid-template-columns:240px 1fr;gap:20px;max-width:1200px;margin:20px auto;padding:0 16px}
+nav{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;height:fit-content;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+nav .sec{padding:10px 10px 4px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase}
+nav button{display:flex;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:8px 10px;border-radius:7px;font:inherit;font-size:14px;cursor:pointer;gap:8px}
+nav button:hover{background:var(--bg)}
+nav button.active{background:var(--accent);color:#fff}
+nav .dot{width:18px;flex:none}
+main{min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:22px}
+h3{font-size:15px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+code,pre,textarea{font-family:"JetBrains Mono",monospace}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre.ex{background:var(--code);color:#cfe3ff;padding:12px 14px;border-radius:8px;overflow:auto;font-size:14px;margin:6px 0;cursor:pointer;position:relative}
+pre.ex:hover::after{content:"Cliquer pour copier dans l'éditeur";position:absolute;right:10px;top:8px;font-family:Inter;font-size:11px;color:#8fb3e6}
+.fr{font-size:13px;color:var(--muted);font-style:italic}
+.task{border-left:4px solid var(--accent);background:var(--bg);padding:10px 14px;border-radius:6px}
+textarea{width:100%;min-height:120px;background:var(--code);color:#e8f1ff;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:15px;resize:vertical}
+.btns{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.btn{border-radius:7px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.go{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{padding:10px 14px;border-radius:7px;margin:8px 0;font-size:14px;display:none}
+.msg.ok{display:block;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.msg.bad{display:block;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.msg.info{display:block;background:var(--bg);color:var(--muted)}
+.tbl{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:var(--bg);position:sticky;top:0}
+.schema{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.schema div{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:13px}
+.schema b{font-family:"JetBrains Mono",monospace;color:var(--accent)}
+.vocab{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.vocab span:nth-child(odd){font-weight:600}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto;max-height:none}nav button,nav .sec{white-space:nowrap;width:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>⚓ Apprendre le SQL – Édition Marine</h1>
+    <div class="sub">Leçons en français · Exercices sur une vraie base de données · Directement dans le navigateur</div>
+  </div>
+  <div class="bar"><span id="ptext">0 / 0</span><div class="progress"><i id="pbar"></i></div></div>
+</header>
+
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main>
+    <div class="card" id="lesson"></div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Ton éditeur SQL</h3>
+      <textarea id="sql" spellcheck="false" placeholder="Écris ta requête SQL ici…"></textarea>
+      <div class="btns">
+        <button class="btn primary" id="run" disabled>▶ Exécuter</button>
+        <button class="btn go" id="check" disabled>✔ Valider ma réponse</button>
+        <button class="btn" id="hint">💡 Indice</button>
+        <button class="btn" id="sol">👁 Solution</button>
+        <button class="btn" id="reset">↺ Réinitialiser la base</button>
+      </div>
+      <div class="msg info" id="msg">Chargement du moteur SQL…</div>
+      <div class="tbl" id="out"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">La base de données : les tables</h3>
+      <div class="schema">
+        <div><b>ships</b> (navires)<br>id, name, type, crew_size</div>
+        <div><b>sailors</b> (marins)<br>id, name, rank, age, ship_id</div>
+        <div><b>logins</b> (connexions)<br>id, sailor_id, login_date, success (1 = réussie, 0 = échouée)</div>
+      </div>
+      <p class="fr">Les noms des tables et des colonnes restent en anglais, comme dans le monde professionnel. Astuce : exécute <code>SELECT * FROM ships;</code> pour voir une table entière.</p>
+    </div>
+  </main>
+</div>
+
+<script src="vendor/sql-asm.js"></script>
+<script>
+const SEED = `
+CREATE TABLE ships (id INTEGER PRIMARY KEY, name TEXT, type TEXT, crew_size INTEGER);
+INSERT INTO ships VALUES
+ (1,'Charles de Gaulle','Porte-avions',1950),
+ (2,'Aquitaine','Frégate',145),
+ (3,'Normandie','Frégate',145),
+ (4,'Suffren','Sous-marin',65),
+ (5,'Tonnerre','Porte-hélicoptères',180),
+ (6,'Cassard','Frégate',230);
+CREATE TABLE sailors (id INTEGER PRIMARY KEY, name TEXT, rank TEXT, age INTEGER, ship_id INTEGER);
+INSERT INTO sailors VALUES
+ (1,'Guillaume Martin','Maître',33,2),
+ (2,'Sophie Bernard','Lieutenant de vaisseau',29,1),
+ (3,'Lucas Petit','Matelot',21,2),
+ (4,'Emma Durand','Second maître',27,4),
+ (5,'Hugo Leroy','Capitaine de frégate',45,1),
+ (6,'Chloé Moreau','Matelot',19,3),
+ (7,'Nathan Simon','Lieutenant de vaisseau',31,5),
+ (8,'Léa Laurent','Maître',35,3),
+ (9,'Louis Michel','Matelot',23,4),
+ (10,'Manon Garcia','Premier maître',41,5);
+CREATE TABLE logins (id INTEGER PRIMARY KEY, sailor_id INTEGER, login_date TEXT, success INTEGER);
+INSERT INTO logins VALUES
+ (1,1,'2026-11-01',1),(2,1,'2026-11-02',0),(3,1,'2026-11-02',1),
+ (4,3,'2026-11-03',0),(5,3,'2026-11-03',0),(6,3,'2026-11-03',0),
+ (7,2,'2026-11-04',1),(8,5,'2026-11-04',1),(9,6,'2026-11-05',0),
+ (10,6,'2026-11-05',1),(11,9,'2026-11-06',0),(12,9,'2026-11-06',0),
+ (13,4,'2026-11-07',1),(14,10,'2026-11-08',1),(15,7,'2026-11-08',0);
+`;
+
+const LESSONS = [
+{t:"1. C'est quoi le SQL ?", body:`
+<p>Le <b>SQL</b> est un langage qui sert <b>à parler à une base de données</b> : lire, ajouter, modifier ou supprimer des informations.</p>
+<p>Une base de données contient des <b>tables</b>. Une table ressemble à une feuille Excel : elle a des <b>colonnes</b> et des <b>lignes</b>.</p>
+<p>Notre base parle de la Marine. Elle a 3 tables : <code>ships</code> (navires), <code>sailors</code> (marins) et <code>logins</code> (connexions).</p>
+<h3>Ta première requête</h3>
+<p>L'étoile <code>*</code> veut dire « toutes les colonnes ». Chaque requête se termine par un point-virgule <code>;</code>.</p>
+<pre class="ex">SELECT * FROM ships;</pre>
+<h3>Vocabulaire anglais utile</h3>
+<div class="vocab"><span>a table</span><span>une table</span><span>a row</span><span>une ligne</span><span>a column</span><span>une colonne</span><span>a query</span><span>une requête</span></div>`,
+task:"Affiche toutes les lignes et toutes les colonnes de la table <code>sailors</code>.",
+sol:"SELECT * FROM sailors;", hint:"Utilise SELECT * FROM … avec le nom de la table."},
+
+{t:"2. SELECT des colonnes", body:`
+<p>Tu n'as pas toujours besoin de toutes les colonnes. Écris les noms des colonnes après <code>SELECT</code>, séparés par une virgule <code>,</code>.</p>
+<pre class="ex">SELECT name, type FROM ships;</pre>
+<p class="fr">Une virgule entre chaque colonne, mais pas après la dernière.</p>`,
+task:"Affiche seulement le <code>name</code> et le <code>rank</code> (grade) de chaque marin.",
+sol:"SELECT name, rank FROM sailors;", hint:"SELECT colonne1, colonne2 FROM table;"},
+
+{t:"3. WHERE – filtrer", body:`
+<p><code>WHERE</code> garde seulement les lignes qui respectent une condition.</p>
+<pre class="ex">SELECT * FROM ships WHERE type = 'Frégate';</pre>
+<p>Le texte se met entre apostrophes : <code>'Frégate'</code>. Les nombres n'en ont pas besoin.</p>
+<pre class="ex">SELECT name, age FROM sailors WHERE age > 30;</pre>
+<p>Opérateurs : <code>=</code> égal, <code>&gt;</code> plus grand, <code>&lt;</code> plus petit, <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;&gt;</code> différent.</p>`,
+task:"Affiche le <code>name</code> de tous les marins qui ont le grade <code>'Matelot'</code>.",
+sol:"SELECT name FROM sailors WHERE rank = 'Matelot';", hint:"WHERE rank = '…' — n'oublie pas les apostrophes !"},
+
+{t:"4. AND / OR", body:`
+<p>Tu peux combiner plusieurs conditions :</p>
+<ul><li><code>AND</code> (et) = les deux conditions doivent être vraies.</li><li><code>OR</code> (ou) = au moins une condition est vraie.</li></ul>
+<pre class="ex">SELECT * FROM sailors WHERE age < 30 AND ship_id = 2;</pre>
+<pre class="ex">SELECT * FROM ships WHERE type = 'Sous-marin' OR crew_size > 1000;</pre>`,
+task:"Affiche le <code>name</code> et l'<code>age</code> des marins qui ont plus de 25 ans <b>et</b> qui sont sur le navire numéro 1.",
+sol:"SELECT name, age FROM sailors WHERE age > 25 AND ship_id = 1;", hint:"age > 25 AND ship_id = 1"},
+
+{t:"5. ORDER BY – trier", body:`
+<p><code>ORDER BY</code> trie le résultat.</p>
+<ul><li><code>ASC</code> = croissant, du plus petit au plus grand (par défaut)</li><li><code>DESC</code> = décroissant, du plus grand au plus petit</li></ul>
+<pre class="ex">SELECT name, crew_size FROM ships ORDER BY crew_size DESC;</pre>
+<p><code>LIMIT</code> garde seulement les premières lignes :</p>
+<pre class="ex">SELECT name, age FROM sailors ORDER BY age LIMIT 3;</pre>`,
+task:"Affiche le <code>name</code> et l'<code>age</code> des 3 marins les <b>plus âgés</b>.",
+sol:"SELECT name, age FROM sailors ORDER BY age DESC LIMIT 3;", hint:"ORDER BY age DESC, puis LIMIT 3", ordered:true},
+
+{t:"6. COUNT et GROUP BY", body:`
+<p>Des fonctions permettent de calculer : <code>COUNT()</code> compter, <code>SUM()</code> somme, <code>AVG()</code> moyenne, <code>MIN()</code>, <code>MAX()</code>.</p>
+<pre class="ex">SELECT COUNT(*) FROM sailors;</pre>
+<p><code>GROUP BY</code> regroupe les lignes. Ici : combien de navires de chaque type ?</p>
+<pre class="ex">SELECT type, COUNT(*) FROM ships GROUP BY type;</pre>
+<p class="fr">Le résultat contient une ligne par groupe.</p>`,
+task:"🔐 Cybersécurité ! Compte les connexions <b>échouées</b> (<code>success = 0</code>) pour chaque <code>sailor_id</code>.",
+sol:"SELECT sailor_id, COUNT(*) FROM logins WHERE success = 0 GROUP BY sailor_id;", hint:"WHERE success = 0, puis GROUP BY sailor_id"},
+
+{t:"7. JOIN – relier deux tables", body:`
+<p>Les informations sont souvent réparties dans plusieurs tables. Ici, <code>sailors.ship_id</code> correspond à <code>ships.id</code>.</p>
+<p><code>JOIN … ON …</code> relie les deux tables.</p>
+<pre class="ex">SELECT sailors.name, ships.name
+FROM sailors
+JOIN ships ON sailors.ship_id = ships.id;</pre>
+<p class="fr">On écrit table.colonne car les deux tables ont une colonne « name ».</p>`,
+task:"Affiche le <code>name</code> de chaque marin qui sert sur une <code>'Frégate'</code>, avec le nom du navire.",
+sol:"SELECT sailors.name, ships.name FROM sailors JOIN ships ON sailors.ship_id = ships.id WHERE ships.type = 'Frégate';",
+hint:"JOIN ships ON sailors.ship_id = ships.id WHERE ships.type = 'Frégate'"},
+
+{t:"8. INSERT – ajouter", body:`
+<p><code>INSERT INTO</code> ajoute une nouvelle ligne.</p>
+<pre class="ex">INSERT INTO ships VALUES (7, 'Bretagne', 'Frégate', 145);</pre>
+<p>Ensuite, vérifie : <code>SELECT * FROM ships;</code></p>
+<p class="fr">Le bouton « Réinitialiser la base » remet les données de départ.</p>`,
+task:"Ajoute un nouveau marin : id <code>11</code>, nom <code>'Paul Roux'</code>, grade <code>'Matelot'</code>, âge <code>20</code>, navire <code>6</code>.",
+sol:"INSERT INTO sailors VALUES (11, 'Paul Roux', 'Matelot', 20, 6);", hint:"INSERT INTO sailors VALUES (11, '…', '…', 20, 6);",
+verify:"SELECT * FROM sailors WHERE id = 11", expect:[[11,'Paul Roux','Matelot',20,6]]},
+
+{t:"9. UPDATE et DELETE", body:`
+<p><code>UPDATE</code> modifie des données. <code>DELETE</code> supprime des données.</p>
+<pre class="ex">UPDATE sailors SET rank = 'Second maître' WHERE id = 3;</pre>
+<pre class="ex">DELETE FROM logins WHERE id = 15;</pre>
+<p>⚠️ <b>Utilise toujours WHERE !</b> Sans WHERE, <b>toutes</b> les lignes de la table sont modifiées ou supprimées. Très dangereux !</p>`,
+task:"Guillaume (id 1) a maintenant 34 ans. Mets à jour son âge.",
+sol:"UPDATE sailors SET age = 34 WHERE id = 1;", hint:"UPDATE sailors SET age = … WHERE id = …;",
+verify:"SELECT age FROM sailors WHERE id = 1", expect:[[34]]},
+
+{t:"10. 🔐 L'injection SQL", body:`
+<p>Lien avec ta présentation ! L'<b>injection SQL</b> est une attaque très courante contre les sites web.</p>
+<p>Un site mal protégé construit sa requête avec le texte tapé par l'utilisateur :</p>
+<pre class="ex">SELECT * FROM sailors WHERE name = 'Guillaume Martin';</pre>
+<p>Un pirate tape ce « nom » : <code>' OR '1'='1</code>. La requête devient :</p>
+<pre class="ex">SELECT * FROM sailors WHERE name = '' OR '1'='1';</pre>
+<p><code>'1'='1'</code> est toujours vrai → le pirate voit <b>tous</b> les marins !</p>
+<h3>Comment les développeurs protègent un site</h3>
+<ul><li>Ils utilisent des <b>requêtes préparées</b> (<i>prepared statements</i>).</li><li>Ils vérifient ce que l'utilisateur tape.</li><li>Ils donnent au compte de la base seulement les droits nécessaires.</li></ul>`,
+task:"Exécute la requête du pirate ci-dessus. Combien de lignes obtiens-tu ? Puis clique sur Valider.",
+sol:"SELECT * FROM sailors WHERE name = '' OR '1'='1';", hint:"Clique sur le deuxième encadré gris pour le copier."},
+
+{t:"11. 🏆 Défi final", body:`
+<p>Tu es l'officier sécurité. Trouve les marins qui ont <b>2 connexions échouées ou plus</b>. Affiche leur <b>nom</b> et le <b>nombre</b> d'échecs.</p>
+<p>Tu as besoin de : <code>JOIN</code>, <code>WHERE</code>, <code>GROUP BY</code> et <code>HAVING</code>.</p>
+<p><code>HAVING</code> ressemble à WHERE, mais il filtre les groupes (après GROUP BY) :</p>
+<pre class="ex">SELECT type, COUNT(*) FROM ships GROUP BY type HAVING COUNT(*) >= 2;</pre>`,
+task:"Affiche le <code>name</code> et le nombre de connexions échouées, seulement pour les marins qui ont 2 échecs ou plus.",
+sol:"SELECT sailors.name, COUNT(*) FROM logins JOIN sailors ON logins.sailor_id = sailors.id WHERE logins.success = 0 GROUP BY sailors.name HAVING COUNT(*) >= 2;",
+hint:"FROM logins JOIN sailors ON … WHERE success = 0 GROUP BY sailors.name HAVING COUNT(*) >= 2"}
+];
+
+const EX = [
+["Affiche le <code>name</code> de tous les navires.","SELECT name FROM ships;","SELECT colonne FROM table;"],
+["Affiche le <code>name</code> et le <code>crew_size</code> des navires qui ont moins de 200 marins.","SELECT name, crew_size FROM ships WHERE crew_size < 200;","WHERE crew_size < 200"],
+["Affiche le <code>name</code> et l'<code>age</code> des marins de moins de 25 ans.","SELECT name, age FROM sailors WHERE age < 25;","WHERE age < 25"],
+["Affiche le <code>name</code> de tous les marins, triés de A à Z.","SELECT name FROM sailors ORDER BY name;","ORDER BY name (ASC est la valeur par défaut)",true],
+["Combien de navires sont des frégates ? Utilise <code>COUNT(*)</code>.","SELECT COUNT(*) FROM ships WHERE type = 'Frégate';","SELECT COUNT(*) FROM ships WHERE type = '…';"],
+["Quel est l'âge moyen des marins ? Utilise <code>AVG()</code>.","SELECT AVG(age) FROM sailors;","SELECT AVG(age) FROM …;"],
+["Quel est l'équipage total de tous les navires ? Utilise <code>SUM()</code>.","SELECT SUM(crew_size) FROM ships;","SELECT SUM(crew_size) FROM …;"],
+["Compte les marins de chaque navire : affiche <code>ship_id</code> et le nombre.","SELECT ship_id, COUNT(*) FROM sailors GROUP BY ship_id;","GROUP BY ship_id"],
+["🔐 Affiche toutes les connexions (toutes les colonnes) du <code>'2026-11-03'</code>.","SELECT * FROM logins WHERE login_date = '2026-11-03';","WHERE login_date = '…' — les dates sont du texte, donc entre apostrophes."],
+["Affiche le <code>name</code> des marins dont le nom commence par L. Utilise <code>LIKE 'L%'</code>.","SELECT name FROM sailors WHERE name LIKE 'L%';","WHERE name LIKE 'L%'  (% = n'importe quelles lettres)"],
+["Affiche le <code>name</code> des marins du navire <code>'Charles de Gaulle'</code>.","SELECT sailors.name FROM sailors JOIN ships ON sailors.ship_id = ships.id WHERE ships.name = 'Charles de Gaulle';","JOIN ships ON sailors.ship_id = ships.id WHERE ships.name = '…'"],
+["🔐 Compte les connexions <b>réussies</b> de chaque marin : affiche le <code>name</code> du marin et le nombre.","SELECT sailors.name, COUNT(*) FROM logins JOIN sailors ON logins.sailor_id = sailors.id WHERE logins.success = 1 GROUP BY sailors.name;","JOIN sailors … WHERE success = 1 GROUP BY sailors.name"]
+];
+EX.forEach((e,i)=>LESSONS.push({t:`Exercice ${i+1}`, ex:true,
+  body:`<p>À toi de jouer ! Écris une requête, clique sur <b>▶ Exécuter</b> pour voir les vraies données. Quand tu penses que ta réponse est bonne, clique sur <b>✔ Valider ma réponse</b>.</p>`,
+  task:e[0], sol:e[1], hint:e[2], ordered:!!e[3]}));
+
+let SQL=null, db=null, cur=0, done=new Set();
+const $=id=>document.getElementById(id);
+try{ done=new Set(JSON.parse(localStorage.getItem('sqlDone')||'[]')); cur=+localStorage.getItem('sqlCur')||0;}catch(e){}
+if(cur>=LESSONS.length)cur=0;
+function save(){try{localStorage.setItem('sqlDone',JSON.stringify([...done]));localStorage.setItem('sqlCur',cur);}catch(e){}}
+
+function newDb(){ db=new SQL.Database(); db.run(SEED); }
+function msg(cls,html){const m=$('msg');m.className='msg '+cls;m.innerHTML=html;}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+function renderNav(){
+  $('nav').innerHTML=LESSONS.map((l,i)=>
+    (i===0?'<div class="sec">📘 Leçons</div>':'')+
+    (l.ex&&!LESSONS[i-1].ex?'<div class="sec">🎯 Exercices</div>':'')+
+    `<button class="${i===cur?'active':''}" data-i="${i}"><span class="dot">${done.has(i)?'✅':'○'}</span>${l.t}</button>`).join('');
+  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+  $('ptext').textContent=`${done.size} / ${LESSONS.length} réussis`;
+  $('pbar').style.width=(done.size/LESSONS.length*100)+'%';
+}
+function go(i){
+  cur=i; save();
+  const l=LESSONS[i];
+  $('lesson').innerHTML=`<h2>${l.t}</h2>${l.body}<h3>✏️ Ta mission</h3><div class="task">${l.task}</div>
+    <div class="btns" style="margin-top:14px">${i>0?'<button class="btn" id="prev">← Précédent</button>':''}${i<LESSONS.length-1?'<button class="btn" id="next">Suivant →</button>':''}</div>`;
+  if($('prev'))$('prev').onclick=()=>go(cur-1);
+  if($('next'))$('next').onclick=()=>go(cur+1);
+  $('lesson').querySelectorAll('pre.ex').forEach(p=>p.onclick=()=>{$('sql').value=p.textContent;$('sql').focus();});
+  $('sql').value=''; $('out').innerHTML='';
+  if(SQL) msg('info','Écris ta requête SQL ci-dessus, puis clique sur <b>Exécuter</b>.');
+  renderNav(); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function exec(q){ return db.exec(q); }
+function showResult(res){
+  if(!res.length){$('out').innerHTML='';return;}
+  const r=res[res.length-1];
+  $('out').innerHTML=`<table><thead><tr>${r.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.values.map(row=>`<tr>${row.map(v=>`<td>${v===null?'<i>NULL</i>':esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function run(){
+  const q=$('sql').value.trim(); if(!q){msg('bad',"L'éditeur est vide. Écris d'abord une requête.");return null;}
+  try{
+    const res=exec(q); showResult(res);
+    const n=res.length?res[res.length-1].values.length:0;
+    msg('ok', res.length?`✔ OK — ${n} ligne${n>1?'s':''}.`:`✔ OK — ${db.getRowsModified()} ligne(s) modifiée(s).`);
+    return res;
+  }catch(e){ msg('bad','❌ Erreur : '+esc(e.message)+'<br><span class="fr">Vérifie l\'orthographe, les virgules et les apostrophes.</span>'); $('out').innerHTML=''; return null;}
+}
+function norm(vals,ordered){
+  const rows=vals.map(r=>JSON.stringify(r.map(v=>typeof v==='string'?v.trim():v)));
+  return ordered?rows:rows.sort();
+}
+function check(){
+  const l=LESSONS[cur]; const q=$('sql').value.trim();
+  if(!q){msg('bad',"Écris d'abord ta réponse.");return;}
+  let ok=false;
+  if(l.verify){
+    const res=run(); if(res===null)return;
+    try{const v=exec(l.verify); ok=v.length && JSON.stringify(v[0].values)===JSON.stringify(l.expect);}catch(e){}
+  }else{
+    let mine;
+    try{ mine=exec(q);}catch(e){ msg('bad','❌ Erreur : '+esc(e.message)); $('out').innerHTML=''; return;}
+    showResult(mine);
+    const ref=new SQL.Database(); ref.run(SEED); const exp=ref.exec(l.sol); ref.close();
+    const a=mine.length?mine[mine.length-1].values:[], b=exp.length?exp[0].values:[];
+    ok=JSON.stringify(norm(a,l.ordered))===JSON.stringify(norm(b,l.ordered));
+  }
+  if(ok){ done.add(cur); save(); renderNav();
+    msg('ok','🎉 <b>Bravo !</b> Ta réponse est correcte.'+(cur<LESSONS.length-1?' Clique sur <b>Suivant →</b>.':' Tu as terminé le cours ! Félicitations !'));
+  } else msg('bad','Pas tout à fait. Regarde le résultat et réessaie. Clique sur <b>💡 Indice</b> si tu as besoin d\'aide.');
+}
+
+$('run').onclick=run;
+$('check').onclick=check;
+$('hint').onclick=()=>msg('info','💡 '+LESSONS[cur].hint);
+$('sol').onclick=()=>{ $('sql').value=LESSONS[cur].sol.replace(/ (FROM|JOIN|WHERE|GROUP BY|HAVING|ORDER BY)/g,'\n$1'); msg('info','Voici une solution possible. Lis-la, puis clique sur <b>Exécuter</b>.'); };
+$('reset').onclick=()=>{ if(SQL){db.close();newDb();msg('info','↺ La base de données est revenue à son état de départ.');$('out').innerHTML='';} };
+$('sql').addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();} });
+
+go(cur);
+(async()=>{
+  try{
+    SQL=await initSqlJs(); newDb();
+    $('run').disabled=false; $('check').disabled=false;
+    msg('info','Prêt ! Écris ta requête SQL ci-dessus, puis clique sur <b>Exécuter</b> (ou Ctrl + Entrée).');
+  }catch(e){ msg('bad','Le moteur SQL ne s\'est pas chargé. Recharge la page.'); }
+})();
+</script>
+</body>
+</html>

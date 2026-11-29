@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz anglais BS</title>
+
+
+<style>
+/* VOICE: un poste d'entraînement à bord, net, encourageant, direct.
+   IDEA: la fiche d'exercice d'un quart : pavillons de signalisation, numéro de coque, cases à cocher.
+   PICTURE: le quiz lui-même, sous une bande de pavillons de code qui marque la progression.
+   COLOUR and TYPE: bleu mer profond, blanc, rouge signal ; Saira Condensed (numéros de coque) + Inter.
+   LAYOUT: bande-titre pleine largeur, une colonne calme de 760px pour les questions. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7fa,#0b1620);--card:light-dark(#ffffff,#122230);--ink:light-dark(#0f1d2a,#e7eef5);
+--mut:light-dark(#5a6b7b,#93a6b8);--line:light-dark(#d6dfe8,#24394b);--sea:light-dark(#0c4a6e,#0e5a85);
+--sea2:light-dark(#e3eef6,#16344a);--red:#d7263d;--ok:light-dark(#14804a,#3ccf86);--okbg:light-dark(#e5f5ec,#123526);
+--ko:light-dark(#c0182f,#ff6b7d);--kobg:light-dark(#fdecee,#3a1820)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Saira Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+header{background:var(--sea);color:#fff;padding:22px max(5vw,16px) 0}
+.hin{max-width:1000px;margin:0 auto}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:6px 0 16px;color:#cfe3f1;max-width:60ch}
+.flags{display:flex;gap:4px;height:26px;margin-top:4px;overflow:hidden}
+.flags span{flex:1;border-radius:3px 3px 0 0;opacity:.35;transition:opacity .3s}
+.flags span.on{opacity:1}
+main{max-width:1000px;margin:0 auto;padding:24px max(5vw,16px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px)}
+h2{font-size:26px;margin-bottom:6px}
+.lbl{font-weight:600;margin:22px 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lbl small{font-weight:500;color:var(--mut)}
+.lbl button{background:none;border:0;color:var(--sea);font:600 14px Inter,sans-serif;cursor:pointer;padding:0;min-height:auto}
+:root[data-theme=dark] .lbl button{color:#7cc4f0}
+.grp{font-size:13px;color:var(--mut);margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font:500 15px Inter,sans-serif;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.chip i{font-style:normal;font-size:12px;opacity:.75}
+button{font:600 16px Inter,sans-serif;cursor:pointer;min-height:44px;border-radius:10px}
+.go{background:var(--red);color:#fff;border:0;padding:12px 26px;font-size:17px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.sec{background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:10px 18px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.warn{color:var(--ko);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-size:14px;color:var(--mut)}
+.top b{color:var(--ink)}
+.bar{height:6px;background:var(--sea2);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.bar div{height:100%;background:var(--red);transition:width .3s}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--sea2);color:var(--ink);padding:3px 10px;border-radius:6px;margin-right:6px}
+.q{font-size:clamp(19px,2.4vw,23px);font-weight:600;margin:14px 0 6px;line-height:1.35}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;font-weight:500}
+.opt .k{flex:none;width:28px;height:28px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+.opt.multi .k{border-radius:6px}
+.opt.sel{border-color:var(--sea);background:var(--sea2)}
+.opt.sel .k{background:var(--sea);color:#fff;border-color:var(--sea)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--ko);background:var(--kobg)}
+.vf{grid-template-columns:1fr 1fr}
+.trou{font-size:19px;line-height:2.3}
+.trou input,.pair select{font:500 16px Inter,sans-serif;color:var(--ink);background:var(--card);border:0;border-bottom:2px solid var(--sea);padding:4px 6px;min-height:40px;width:min(16ch,100%)}
+.trou input.w{width:min(26ch,100%)}
+.trou input.good,.pair select.good{border-color:var(--ok);background:var(--okbg)}
+.trou input.bad,.pair select.bad{border-color:var(--ko);background:var(--kobg)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pair select{width:100%;border:1.5px solid var(--line);border-radius:8px}
+.flash{border:1.5px dashed var(--line);border-radius:12px;padding:18px;font-size:19px;font-weight:600;color:var(--ok)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.ko{background:var(--kobg);color:var(--ko)}
+.fb p{margin:4px 0 0;color:var(--ink)}
+.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin:10px 0 20px}
+.big{font-size:clamp(56px,10vw,88px);color:var(--red)}
+.big small{font-size:.4em;color:var(--mut)}
+.err{border-top:1px solid var(--line);padding:12px 0;font-size:15px}
+.err b{display:block;margin-bottom:2px}
+.err span{color:var(--ok);font-weight:600}
+.hint{font-size:13px;color:var(--mut);margin-top:14px}
+@media(max-width:600px){.pair{grid-template-columns:1fr;gap:4px}.vf{grid-template-columns:1fr}.go{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+<h1>Anglais BS · Poste d'entraînement</h1>
+<p>Grades, lexique maritime et de spécialité, grammaire : QCU, QCM, textes à trous, associations, vrai/faux et traductions tirés du livret de préparation.</p>
+<div class="flags" id="flags"></div>
+</div></header>
+<main><div class="card" id="app"></div></main>
+
+<script>
+{
+/* ---------- DONNÉES ---------- */
+const L=s=>s.trim().split('\n').map(l=>{const [en,fr]=l.split('|');return{en:en.trim(),fr:fr.trim()}});
+const VOC={
+mil:{n:'Vie militaire',g:'Lexique maritime',d:L(`serviceman|un militaire
+the military|les militaires / les forces armées
+sailor / seaman|un marin
+civilian|un civil
+reveille|le branle-bas
+roll call|l'appel
+to muster|se rassembler
+the colors|les couleurs
+ratings / specialties|les spécialités
+the plan of the day|la feuille de service
+trainee petty officer school|l'École de Maistrance
+the watch|le quart
+the watch section|l'équipe de quart
+the watch bill|la feuille de quart
+relieving the watch|la relève de quart
+to be on watch|être de quart
+to be assigned to|être affecté à
+assignment / posting|une affectation
+to be on duty|être de service
+basic training|la formation initiale
+boot camp|les classes
+the enlistees|les engagés
+to enlist / to join / to enroll in|s'engager
+to climb in rank|monter en grade
+to get one's stripes|gagner ses galons
+ashore / on shore|à terre
+aboard / on board|embarqué
+commanding officer|le commandant
+executive officer|le commandant en second
+drills|les exercices
+maneuvers|les manœuvres
+damage control party|l'équipe de sécurité
+boarding party|l'équipe de visite`)},
+ship:{n:'Le bâtiment',g:'Lexique maritime',d:L(`flag|pavillon
+flagstaff|mât de pavillon
+forecastle / foredeck|plage avant
+quarterdeck|plage arrière
+bow|proue
+stern|poupe
+beam|largeur / bau
+stem|étrave
+deck|pont
+flight deck|pont d'envol
+bridge|passerelle
+ladder|échelle
+gangway / accommodation ladder|échelle de coupée
+hull|coque
+hull number|numéro de coque
+propeller / screw|hélice
+funnel / stack|cheminée
+keel|quille
+mast|mât
+anchor|ancre
+starboard|tribord
+port|bâbord
+ahead|devant (le bâtiment)
+astern|derrière (le bâtiment)
+abeam|par le travers
+amidships|au milieu (du bâtiment)
+missile launcher|rampe de lancement
+water draught / water draft|tirant d'eau
+air draught / air draft|tirant d'air
+waterline|ligne de flottaison
+hatch|écoutille
+passageway|coursive
+compartment|compartiment / poste
+bulkhead|cloison
+porthole|hublot
+bunk / berth|bannette
+heads|toilettes, sanitaires
+sickbay|infirmerie
+wardroom|carré
+galley|cuisine
+engine room|salle des machines
+CIC / ops room|Central Opérations
+hold|cale
+rudder|gouvernail
+chart|carte marine
+compass|boussole
+logbook / ship's log|journal de bord
+to go forward|aller vers l'avant
+to go aft|aller vers l'arrière
+to steer a ship|diriger un bâtiment
+roll|roulis
+pitch|tangage
+list|gîte`)},
+types:{n:'Types de bâtiments',g:'Lexique maritime',d:L(`warship|bâtiment de guerre
+vessel|navire, bâtiment
+cruiser|croiseur
+aircraft carrier|porte-avions
+destroyer|frégate
+frigate / light frigate|aviso / patrouilleur de haute mer
+amphibious ship|navire amphibie
+landing craft / landing ship|chaland / bâtiment de débarquement
+SSBN|SNLE
+SSN / nuclear attack submarine|SNA
+tanker / oiler|pétrolier
+merchant ship|navire de commerce
+lifeboat|canot de sauvetage
+auxiliary ship|bâtiment auxiliaire
+pilot boat|bateau pilote
+pusher|pousseur
+supply ship / support ship|BSR (bâtiment de soutien)
+mine hunter|chasseur de mines
+mine sweeper|dragueur de mines
+tug|remorqueur
+patrol vessel|patrouilleur
+anti aircraft destroyer|FAA (frégate antiaérienne)
+air defense destroyer|FDA (frégate de défense aérienne)
+anti submarine destroyer|FASM (frégate anti sous-marine)
+replenishment ship|PR (pétrolier ravitailleur)
+stealth frigate|FLF (frégate légère furtive)
+RHIB|embarcation semi-rigide
+multi purpose destroyer|FREMM (frégate multi-missions)
+light transport ship|BATRAL
+LHD|PHA (porte-hélicoptères amphibie)
+task force / task group|force / groupe opérationnel
+to tow|remorquer
+to launch a missile|lancer un missile
+to launch a boat|mettre un bateau à la mer
+to lay a mine|mouiller une mine
+deterrence|dissuasion
+replenishment at sea / UNREP|ravitaillement à la mer`)},
+os:{n:'Systèmes d\'exploitation',g:'Lexiques de spécialité',d:L(`product activation|activation du produit
+random access memory|mémoire vive
+sysadmin / systems administrator|administrateur systèmes
+chip / microprocessor|microprocesseur
+update|mise à jour
+device|appareil, dispositif
+password|mot de passe
+toolbar|barre d'outils
+multi-tasking|multitâches
+memory module|barrette mémoire
+memory stick|barrette mémoire amovible
+ribbon cable|nappe
+unauthorised|non autorisé
+power supply|bloc alimentation
+kernel|noyau
+byte|octet
+expansion card|carte d'extension
+motherboard|carte-mère
+laptop|ordinateur portable
+desktop computer|ordinateur de bureau
+sequencing|ordonnancement
+setup|paramétrage
+switch|commutateur
+to share|partager
+touchpad|pavé tactile
+administrator account|compte administrateur
+slot|connecteur d'extension
+socket|point de connexion
+hard disk / hard drive|disque dur
+folder|dossier
+screen / monitor|écran
+touch screen|écran tactile
+thread|processus léger
+input / output|entrées / sorties
+to be fitted with|être équipé de
+to run|(faire) fonctionner
+reboot|redémarrage
+file|fichier
+directory|répertoire
+features|fonctionnalités
+network|réseau
+to manage|gérer
+server|serveur
+device manager|gestionnaire de périphériques
+mouse|souris
+burner / toaster|graveur
+to delete|supprimer, effacer
+peripheral device|périphérique
+operating system|système d'exploitation
+user name|identifiant
+file system|système de fichiers
+time-sharing|temps partagé
+real time|temps réel
+key|touche
+shell|interpréteur de commande
+word processing|traitement de texte
+software|logiciel
+hardware|matériel informatique
+keyboard|clavier
+printer|imprimante
+loudspeaker|haut-parleur
+fan|ventilateur
+custom installation|installation personnalisée`)},
+cyber:{n:'Cybersécurité',g:'Lexiques de spécialité',d:L(`to gain access to / to access|accéder à
+malicious|malveillant
+to enable|activer
+to disable|désactiver
+to block|bloquer
+to hide / to lurk|(se) cacher
+to require|nécessiter
+padlock|cadenas
+to clean up|nettoyer
+Trojan horse|cheval de Troie
+level|niveau
+encrypted / ciphered|chiffré
+plain / unciphered|non chiffré
+encryption|chiffrement
+to damage|nuire à, faire des dégâts
+target|cible
+firewall|pare-feu
+USB flash drive|clé USB
+to compromise|compromettre
+loss|perte
+to bypass|contourner
+attachment|pièce jointe
+cyberwar|cyberguerre
+to crash|planter
+backdoor|porte dérobée
+to rely on|dépendre de
+to spread / to propagate|(se) répandre
+devastating|dévastateur
+to deny access to|refuser l'accès à
+to prevent|empêcher
+to restore|restaurer
+to spy on|espionner
+to type|saisir (sur clavier)
+to be aware of|être conscient de
+rogue|sans scrupules
+to avoid|éviter
+to secure|sécuriser
+weakness / deficiency|faiblesse
+to replicate itself|se reproduire
+flaw / breach|faille de sécurité
+clean station / firewall station|station blanche
+to wreak havoc|faire des ravages
+suspicious|suspect
+fake / forged|faux
+to shut down|fermer
+to download|télécharger
+stealthy|furtif
+to lock|verrouiller
+to unlock|déverrouiller
+phishing|hameçonnage
+worm|ver
+intruder|intrus
+vulnerability|vulnérabilité
+to misuse|mal utiliser
+to provide|fournir
+to infect / to contaminate|transmettre, infecter
+to manage to / to succeed in|réussir à
+to operate|fonctionner
+to send|envoyer`)},
+tel:{n:'Télécoms & radio',g:'Lexiques de spécialité',d:L(`width|ampleur, largeur
+relative bearing|gisement
+antenna / aerial|antenne
+satellite dish|antenne parabolique
+wave guide|guide d'onde
+wave length|longueur d'onde
+satellite link|liaison satellite
+LNA / low noise amplifier|AFB (ampli faible bruit)
+downlink|lien descendant
+uplink|lien montant
+bandwidth|bande passante
+line-up|montée de porteuse
+channel|canal
+heading|cap
+communication means|moyen de communication
+hub|centre de communications
+to peak the antenna|optimiser le pointage de l'antenne
+NOC / network operating center|CENTOPS
+to position / to adjust|orienter / régler
+solar panel|panneau solaire
+payload|charge utile
+loss in free air|perte en espace libre
+FEC / forward error correction|code correction d'erreur
+EIRP|PIRE
+polarization|polarisation
+remote control|contrôle à distance
+carrier|porteuse
+modulated carrier|porteuse modulée
+user confidentiality|confidentialité de l'utilisateur
+coverage|couverture
+data rate|débit de données
+symbol rate|débit symbole
+transponder / repeater|répéteur
+malfunction|défaillance
+CIS / IT|SIC
+earth station|station terrienne
+wing span|envergure
+transmission medium|support de transmission
+beam|faisceau
+rastering|tramage
+communication windows|fenêtres de transmissions
+handover / transfer|transfert
+switched mode power supply|alimentation à découpage
+power amplifier|ampli de puissance
+headset|casque avec micro
+headphones|casque
+fuses|fusibles
+oscillator|oscillateur
+transceiver unit|unité émission/réception
+antenna tuning unit|unité accord antenne
+power supply unit|unité alim secteur
+control unit|unité de contrôle
+power relay|relais d'alimentation
+synoptic table|synoptique
+power AC|secteur
+control board|platine de contrôle`)},
+net:{n:'Réseaux',g:'Lexiques de spécialité',d:L(`access denied|accès refusé
+to establish a connection|établir une connexion
+remote access|accès réseau à distance
+to launch|exécuter (un programme)
+to route information|acheminer l'information
+to use / operate a network|exploiter un réseau
+to upgrade a network|améliorer un réseau
+to drag|faire glisser
+to shutdown|arrêter (un PC)
+connecting wire|fil de connexion
+to increase the data transmission rate|augmenter le débit des transmissions
+access provider|fournisseur d'accès
+point to point connection|liaison point à point
+cryptomaterial|matériel de chiffrement
+connection terminal|borne de raccordement
+optical fiber cable|câble à fibre optique
+netting|mise en réseau
+network management system|centre de gestion de réseau
+to browse|naviguer / parcourir
+access path|chemin d'accès
+user name / login|nom de l'utilisateur
+to cipher / to encrypt / to code|chiffrer / crypter
+twisted pair|paire torsadée
+connecting path|circuit de connexion
+ciphering key|clé de chiffrement
+wire laying|pose de fil
+workstation|poste de travail
+switching|commutation
+to connect to|relier à, se connecter à
+network configuration|configuration d'un réseau
+local network|réseau local
+to connect to network drive|connecter à un lecteur réseau
+to build a network|construire un réseau
+routing|routage
+monitoring|contrôle
+cryptosystem|système de chiffrement
+copy and paste|copier-coller
+to delete / to remove|supprimer
+decoding / deciphering|décodage
+synchronous|synchrone
+asynchronous|asynchrone
+scroll|défilement
+automatic data processing|traitement automatique des données
+connection delay / login delay|délai de connexion
+to process information|traiter l'information
+to uncover a network|démasquer un réseau
+network operating system|système d'exploitation de réseau`)}
+};
+/* grades : code OTAN, grade FR, US Navy, abréviation US, Royal Navy */
+const GR=[['OF-9','AL (amiral)','Admiral','ADM','Admiral'],['OF-8','VAE (vice-amiral d\'escadre)','Vice Admiral','VADM','Vice Admiral'],
+['OF-7','VA (vice-amiral)','Rear Admiral Upper Half','','Rear Admiral'],['OF-6','CA (contre-amiral)','Rear Admiral Lower Half','','Commodore'],
+['OF-5','CV (capitaine de vaisseau)','Captain','CAPT','Captain'],['OF-4','CF (capitaine de frégate)','Commander','CDR','Commander'],
+['OF-3','CC (capitaine de corvette)','Lieutenant Commander','LCDR','Lieutenant Commander'],['OF-2','LV (lieutenant de vaisseau)','Lieutenant','LT','Lieutenant'],
+['OF-1','EV1 (enseigne de vaisseau de 1re classe)','Lieutenant Junior Grade','LTJG','Sub Lieutenant'],['OF-1','EV2 (enseigne de vaisseau de 2e classe)','Ensign','ENS','Sub Lieutenant'],
+['OF-D','ASP (aspirant)','Midshipman','','Midshipman'],['OR-9','MJR (major)','Master Chief Petty Officer','MCPO','Warrant Officer class 1'],
+['OR-8','','Senior Chief Petty Officer','SCPO',''],['OR-7','','Chief Petty Officer','CPO','Chief Petty Officer'],
+['OR-6','MT (maître)','Petty Officer 1st class','PO1','Petty Officer'],['OR-5','SM (second maître)','Petty Officer 2nd class','PO2',''],
+['OR-4','QM1 (quartier-maître de 1re classe)','Petty Officer 3rd class','PO3','Leading Rate'],['OR-3','QM2 (quartier-maître de 2e classe)','Seaman','',''],
+['OR-2','Matelot breveté','Seaman Apprentice','SA','Able Seaman'],['OR-1','Matelot (MOT)','Seaman Recruit','SR','Junior Rate']].map(r=>({code:r[0],fr:r[1],us:r[2],ab:r[3],rn:r[4]}));
+const IRR=`be|was / were|been|être
+become|became|become|devenir
+begin|began|begun|commencer
+blow|blew|blown|souffler
+break|broke|broken|casser
+bring|brought|brought|apporter
+broadcast|broadcast|broadcast|émettre, diffuser
+build|built|built|construire
+burn|burnt|burnt|brûler
+buy|bought|bought|acheter
+choose|chose|chosen|choisir
+come|came|come|venir
+cut|cut|cut|couper
+draw|drew|drawn|dessiner
+drink|drank|drunk|boire
+drive|drove|driven|conduire
+eat|ate|eaten|manger
+fall|fell|fallen|tomber
+feel|felt|felt|sentir, ressentir
+fight|fought|fought|combattre
+find|found|found|trouver
+forget|forgot|forgotten|oublier
+get|got|got / gotten|obtenir
+give|gave|given|donner
+go|went|gone|aller
+grow|grew|grown|grandir, pousser
+have|had|had|avoir
+hear|heard|heard|entendre
+hold|held|held|tenir
+keep|kept|kept|garder
+know|knew|known|savoir, connaître
+lay|laid|laid|allonger
+lead|led|led|mener
+leave|left|left|partir, quitter
+let|let|let|laisser
+lie|lay|lain|être couché
+light|lit|lit|allumer
+lose|lost|lost|perdre
+make|made|made|faire, fabriquer
+mean|meant|meant|signifier
+meet|met|met|rencontrer
+pay|paid|paid|payer
+put|put|put|mettre, poser
+read|read|read|lire
+rise|rose|risen|se lever
+run|ran|run|courir
+say|said|said|dire
+see|saw|seen|voir
+seek|sought|sought|chercher
+send|sent|sent|envoyer
+set|set|set|placer
+show|showed|shown|montrer
+sink|sank|sunk|couler
+sit|sat|sat|s'asseoir
+speak|spoke|spoken|parler
+spend|spent|spent|dépenser, passer du temps
+split|split|split|diviser
+stand|stood|stood|être debout
+strike|struck|struck|frapper
+swim|swam|swum|nager
+take|took|taken|prendre
+tell|told|told|dire, raconter
+think|thought|thought|penser
+understand|understood|understood|comprendre
+wake up|woke up|woken up|réveiller
+wear|wore|worn|porter (un vêtement)
+withdraw|withdrew|withdrawn|retirer
+write|wrote|written|écrire`.split('\n').map(l=>{const p=l.split('|');return{inf:p[0],pr:p[1],pp:p[2],fr:p[3]}});
+
+/* Questions de grammaire rédigées (t: type, th: thème). trou : ___ = blanc ; a = réponses acceptées par blanc */
+const G=[
+// PRÉSENT
+{th:'pres',t:'trou',q:'Présent simple, négation (change).',s:'It ___ .',a:[["doesn't change"]],x:'Négation : DOESN\'T + base verbale à la 3e personne du singulier.'},
+{th:'pres',t:'trou',q:'Présent simple, négation (maintain).',s:'They ___ .',a:[["don't maintain"]],x:'SUJET + DON\'T + BASE VERBALE.'},
+{th:'pres',t:'trou',q:'Présent simple, négation (matter).',s:'It ___ .',a:[["doesn't matter"]],x:'It → doesn\'t.'},
+{th:'pres',t:'trou',q:'Présent simple, interrogation (expect / you).',s:'___ ?',a:[['do you expect']],x:'DO + SUJET + BASE VERBALE + ?'},
+{th:'pres',t:'trou',q:'Présent simple, affirmation (ask / he).',s:'He ___ .',a:[['asks']],x:'On ajoute -s à la 3e personne du singulier.'},
+{th:'pres',t:'trou',q:'Présent simple, 3e personne : attention à l\'orthographe.',s:'He ___ (watch) the radar screen and she ___ (try) to contact the bridge.',a:[['watches'],['tries']],x:'-ch → -es ; consonne + y → -ies.'},
+{th:'pres',t:'trou',q:'Présent progressif, négation (work / it).',s:'It ___ .',a:[["isn't working"]],x:'SUJET + BE + NOT + V-ING.'},
+{th:'pres',t:'trou',q:'Présent progressif, négation (listen / they).',s:'They ___ .',a:[["aren't listening"]],x:'They → are not + V-ing.'},
+{th:'pres',t:'trou',q:'Présent progressif, négation (write / you).',s:'You ___ .',a:[["aren't writing"]],x:'write → writing (le -e tombe).'},
+{th:'pres',t:'trou',q:'Présent progressif, interrogation (come / he).',s:'___ ?',a:[['is he coming']],x:'BE + SUJET + V-ING + ?'},
+{th:'pres',t:'trou',q:'Présent progressif, affirmation (drive / he).',s:'He ___ .',a:[['is driving']],x:'drive → driving.'},
+{th:'pres',t:'trou',q:'Choisis le bon présent (have).',s:'This system ___ a wide variety of uses.',a:[['has']],x:'Caractéristique permanente → présent simple ; have → has.'},
+{th:'pres',t:'trou',q:'Choisis le bon présent (you / do).',s:'What ___ ? — I am a radar operator.',a:[['do you do']],x:'Question sur le métier (permanent) → présent simple.'},
+{th:'pres',t:'trou',q:'Choisis le bon présent (take).',s:'It ___ me at least one hour to get to work.',a:[['takes']],x:'Habitude → présent simple, 3e pers. sing.'},
+{th:'pres',t:'trou',q:'Choisis le bon présent (return).',s:'We usually ___ to our home port for maintenance.',a:[['return']],x:'« usually » → présent simple.'},
+{th:'pres',t:'trou',q:'Choisis le bon présent (you / believe).',s:'___ in coincidence?',a:[['do you believe']],x:'« believe » est un verbe d\'état : présent simple uniquement.'},
+{th:'pres',t:'trou',q:'Choisis le bon présent (he / do).',s:'What ___ ? He is going to hurt himself!',a:[['is he doing']],x:'Action en cours → présent progressif.'},
+{th:'pres',t:'trou',q:'Choisis le bon présent (go).',s:'We ___ to the galley now.',a:[['are going']],x:'« now » → présent progressif.'},
+{th:'pres',t:'trou',q:'Choisis le bon présent (listen).',s:'After class, I always ___ to some music to relax.',a:[['listen']],x:'« always » → présent simple.'},
+{th:'pres',t:'trou',q:'Choisis le bon présent (currently / transfer).',s:'The C.O. ___ some documents.',a:[['is currently transferring']],w:1,x:'« currently » → présent progressif.'},
+{th:'pres',t:'qcu',q:'« Je te crois. »',o:['I believe you.','I am believing you.','I believes you.'],a:0,x:'Verbe d\'état → présent simple.'},
+{th:'pres',t:'qcu',q:'Spring ___ on March 21st.',o:['begins','is beginning','begin'],a:0,x:'Vérité générale → présent simple.'},
+{th:'pres',t:'qcu',q:'She ___ a uniform today.',o:['is wearing','wears','wear'],a:0,x:'Description + « today » → présent progressif.'},
+{th:'pres',t:'qcu',q:'He ___ in the CIC. He is a radar operator.',o:['works','is working','work'],a:0,x:'Caractéristique permanente → présent simple.'},
+{th:'pres',t:'qcm',q:'Coche les verbes d\'état (employés au présent simple uniquement).',o:['to know','to belong','to work','to prefer','to run','to remember'],a:[0,1,3,5],x:'Verbes d\'état du livret : see, hear, think, believe, love, like, want, prefer, belong, look like, sound like, agree, know, remember.'},
+{th:'pres',t:'qcm',q:'Coche les indicateurs qui appellent le présent simple.',o:['always','now','hardly ever','at the moment','usually','currently'],a:[0,2,4],x:'now, at the moment, currently, today → présent progressif.'},
+{th:'pres',t:'vf',q:'Le présent progressif peut exprimer une action planifiée : « We are having dinner with the Warrant Officer at the end of the course. »',a:true,x:'Oui : action planifiée → BE + ING.'},
+{th:'pres',t:'vf',q:'On écrit « he pushs » à la 3e personne du singulier.',a:false,x:'Verbes en -sh → -es : he pushes.'},
+// PRÉTÉRIT
+{th:'pret',t:'trou',q:'Prétérit, négation (change / it).',s:'It ___ .',a:[["didn't change"]],x:'DIDN\'T + base verbale, même pour les verbes irréguliers.'},
+{th:'pret',t:'trou',q:'Prétérit, négation (maintain / they).',s:'They ___ .',a:[["didn't maintain"]],x:'SUJET + DIDN\'T + BASE VERBALE.'},
+{th:'pret',t:'trou',q:'Prétérit, affirmation (feel / she).',s:'She ___ .',a:[['felt']],x:'feel – felt – felt.'},
+{th:'pret',t:'trou',q:'Prétérit, interrogation (find / you).',s:'___ ?',a:[['did you find']],x:'DID + SUJET + BASE VERBALE.'},
+{th:'pret',t:'trou',q:'Prétérit, interrogation (locate / you).',s:'___ ?',a:[['did you locate']],x:'DID + SUJET + BASE VERBALE.'},
+{th:'pret',t:'trou',q:'Prétérit, affirmation (detect / he).',s:'He ___ .',a:[['detected']],x:'Verbe régulier : + ED.'},
+{th:'pret',t:'trou',q:'Prétérit, affirmation (see / I).',s:'I ___ .',a:[['saw']],x:'see – saw – seen.'},
+{th:'pret',t:'trou',q:'Prétérit, négation (go / we).',s:'We ___ .',a:[["didn't go"]],x:'Jamais « didn\'t went ».'},
+{th:'pret',t:'trou',q:'Prétérit, interrogation (leave / they).',s:'___ ?',a:[['did they leave']],x:'DID + SUJET + BASE VERBALE.'},
+{th:'pret',t:'trou',q:'Prétérit, verbe en -y (study / they).',s:'They ___ .',a:[['studied']],x:'-y → -ied.'},
+{th:'pret',t:'trou',q:'« was » ou « were » ?',s:'We ___ very surprised when we arrived.',a:[['were']],x:'we → were.'},
+{th:'pret',t:'trou',q:'« was » ou « were » ?',s:'___ you happy at that moment?',a:[['were']],x:'you → were.'},
+{th:'pret',t:'trou',q:'« was » ou « were » ?',s:'The ship ___ hit by a torpedo.',a:[['was']],x:'Sujet singulier → was.'},
+{th:'pret',t:'trou',q:'« was » ou « were » ?',s:'The seamen ___ not allowed to leave the base.',a:[['were']],x:'seamen (pluriel) → were.'},
+{th:'pret',t:'trou',q:'« was » ou « were » ?',s:'I ___ assigned to SSN Casabianca.',a:[['was']],x:'I → was.'},
+{th:'pret',t:'trou',q:'Prétérit (command).',s:'Lt Cdr Durand ___ LHD Tonnerre for 2 years.',a:[['commanded']],x:'Action passée terminée.'},
+{th:'pret',t:'trou',q:'Prétérit (you / do).',s:'What ___ during your last mission?',a:[['did you do']],x:'DID + SUJET + DO.'},
+{th:'pret',t:'trou',q:'Prétérit (take).',s:'It ___ us half an hour to steer the ship.',a:[['took']],x:'take – took – taken.'},
+{th:'pret',t:'trou',q:'Prétérit (appear).',s:'Simultaneously, two dots ___ on the radar of HMS Glasgow.',a:[['appeared']],x:'Verbe régulier.'},
+{th:'pret',t:'trou',q:'Prétérit (have).',s:'The aircraft carrier ___ a major overhaul in 2018.',a:[['had']],x:'Indicateur daté (in 2018) → prétérit.'},
+{th:'pret',t:'trou',q:'Prétérit (answer / not know / be).',s:'The sailors ___ that they ___ who ___ on duty that night.',a:[['answered'],["didn't know"],['was','were']],x:'answered / didn\'t know / was.'},
+{th:'pret',t:'trou',q:'Prétérit (go / not find).',s:'We ___ to the wardroom but we ___ SCPO Dupont.',a:[['went'],["didn't find"]],x:'went / didn\'t find.'},
+{th:'pret',t:'trou',q:'Prétérit (you / see).',s:'___ the target?',a:[['did you see']],x:'DID + SUJET + BASE VERBALE.'},
+{th:'pret',t:'trou',q:'Prétérit (not know / have).',s:'Sorry, we ___ that we ___ to report the incident to the XO.',a:[["didn't know"],['had']],x:'didn\'t know / had.'},
+{th:'pret',t:'trou',q:'Prétérit (join / want / be).',s:'She ___ the navy in 2010 because she ___ to travel and she ___ assigned to a multi purpose destroyer.',a:[['joined'],['wanted'],['was']],x:'joined / wanted / was.'},
+{th:'pret',t:'qcu',q:'She left 10 minutes ___ .',o:['ago','before','since'],a:0,x:'« il y a » + durée → ago.'},
+{th:'pret',t:'qcu',q:'« J\'étais de service samedi dernier. »',o:['I was on duty last Saturday.','I am on duty last Saturday.','I were on duty last Saturday.'],a:0,x:'Action passée, terminée et datée → prétérit.'},
+{th:'pret',t:'qcu',q:'Last month, some pirates ___ a tanker.',o:['attacked','attack','did attacked'],a:0,x:'Récit au passé → prétérit.'},
+{th:'pret',t:'qcm',q:'Coche les phrases correctes.',o:['I didn\'t eat.','She didn\'t wrote.','Did you work yesterday?','Did he went ashore?','They studied hard.'],a:[0,2,4],x:'Après DID / DIDN\'T, toujours la base verbale.'},
+{th:'pret',t:'qcm',q:'Coche les indicateurs du prétérit.',o:['yesterday','last month','now','10 minutes ago','in 1986','usually'],a:[0,1,3,4],x:'Le prétérit s\'emploie avec un moment passé daté.'},
+{th:'pret',t:'vf',q:'À la forme négative, le verbe se met au prétérit après « didn\'t ».',a:false,x:'Non : didn\'t + BASE VERBALE (I didn\'t go).'},
+// FUTUR
+{th:'fut',t:'trou',q:'Futur simple (remain).',s:'The hatch ___ locked until next week.',a:[['will remain']],x:'WILL + BASE VERBALE.'},
+{th:'fut',t:'trou',q:'Futur simple (not be).',s:'That console ___ repaired before we get underway.',a:[["won't be"]],x:'WON\'T + BASE VERBALE ; « before we get » reste au présent.'},
+{th:'fut',t:'trou',q:'Futur simple (deliver).',s:'The supply ship ___ the missing parts before our next port of call.',a:[['will deliver']],x:'WILL + BASE VERBALE.'},
+{th:'fut',t:'trou',q:'Futur simple (you / be).',s:'___ here at our arrival?',a:[['will you be']],x:'WILL + SUJET + VERBE ?'},
+{th:'fut',t:'trou',q:'Futur simple (not make).',s:'This sonar ___ as much noise as the older one.',a:[["won't make"]],x:'won\'t = will not.'},
+{th:'fut',t:'qcu',q:'He knows he ___ after the meeting.',o:['won\'t come back','will comes back','comes back'],a:0,x:'WILL / WON\'T + base verbale, jamais de -s.'},
+{th:'fut',t:'qcu',q:'The teams ___ very soon.',o:['is arriving','will arrive','going to arrive'],a:1,x:'« teams » est pluriel ; futur quasi certain → will.'},
+{th:'fut',t:'qcu',q:'Please tell me as soon as she ___ reading this book.',o:['finish','will finish','finishes'],a:2,x:'Jamais WILL après « as soon as » : présent simple.'},
+{th:'fut',t:'qcu',q:'___ directly at the target?',o:['You will aim','Aim you','Will you aim'],a:2,x:'Interrogatif : WILL + SUJET + VERBE.'},
+{th:'fut',t:'qcu',q:'Don\'t forget to contact the HQ after you ___ the migrants.',o:['will rescue','rescue','won\'t rescue'],a:1,x:'Après « after » : présent simple.'},
+{th:'fut',t:'qcu',q:'« Dis-moi quand le commandant arrivera. »',o:['Tell me when the CO arrives.','Tell me when the CO will arrive.','Tell me when the CO arrive.'],a:0,x:'when + présent simple.'},
+{th:'fut',t:'qcm',q:'Coche les mots après lesquels on n\'emploie JAMAIS « will ».',o:['when','as soon as','tomorrow','until','unless','next week'],a:[0,1,3,4],x:'when, as soon as, after, before, as long as, until, unless → présent simple.'},
+{th:'fut',t:'vf',q:'« He is moving tomorrow » exprime un futur planifié.',a:true,x:'Le présent progressif sert aux faits imminents ou planifiés.'},
+{th:'fut',t:'vf',q:'« He will be 20 in a few days » est correct.',a:true,x:'« in a few days » est un indicateur du futur.'},
+// QUESTIONS
+{th:'quest',t:'trou',q:'Complète avec « how + adjectif ».',s:'___ have you been in the Navy?',a:[['how long']],x:'Durée → how long.'},
+{th:'quest',t:'trou',q:'Complète avec « how + adjectif ».',s:'___ courses have you completed?',a:[['how many']],x:'Dénombrable → how many.'},
+{th:'quest',t:'trou',q:'Complète avec « how + adjectif ».',s:'___ do you spend on new equipment each year?',a:[['how much']],x:'Argent (indénombrable) → how much.'},
+{th:'quest',t:'trou',q:'Complète avec « how + adjectif ».',s:'___ did they dive?',a:[['how deep']],x:'Profondeur → how deep.'},
+{th:'quest',t:'trou',q:'Complète avec « how + adjectif ».',s:'___ is the naval base from your home?',a:[['how far']],x:'Distance → how far.'},
+{th:'quest',t:'trou',q:'« how much » ou « how many » ?',s:'___ computers are there in the CIC?',a:[['how many']],x:'computers : dénombrable.'},
+{th:'quest',t:'trou',q:'« how much » ou « how many » ?',s:'___ time do you dedicate to sport each week?',a:[['how much']],x:'time : indénombrable.'},
+{th:'quest',t:'trou',q:'« how much » ou « how many » ?',s:'___ times did you go to Paris?',a:[['how many']],x:'times (fois) : dénombrable.'},
+{th:'quest',t:'trou',q:'« how much » ou « how many » ?',s:'___ seamen work on board your ship?',a:[['how many']],x:'seamen : dénombrable.'},
+{th:'quest',t:'trou',q:'« how much » ou « how many » ?',s:'___ work do you still have left?',a:[['how much']],x:'work : indénombrable.'},
+{th:'quest',t:'trou',q:'Réponse courte.',s:'Have you finished your watch? — Yes, I ___ .',a:[['have']],x:'On reprend l\'auxiliaire de la question.'},
+{th:'quest',t:'trou',q:'Réponse courte.',s:'Will you come tomorrow? — No, I ___ .',a:[["won't"]],x:'will → won\'t.'},
+{th:'quest',t:'trou',q:'Réponse courte.',s:'Did you know the admiral was coming? — No, I ___ .',a:[["didn't"]],x:'did → didn\'t.'},
+{th:'quest',t:'trou',q:'Mot interrogatif.',s:'What do you want this document ___ ? — To give it to the captain.',a:[['for']],x:'WHAT ... FOR ? = dans quel but.'},
+{th:'quest',t:'qcu',q:'___ did you talk to, the CO or the XO?',o:['Whose','Where','Which','Who'],a:3,x:'On parle de personnes → who.'},
+{th:'quest',t:'qcu',q:'How ___ did you go, 11 km? 15 km?',o:['often','far','many','big'],a:1,x:'Distance → how far.'},
+{th:'quest',t:'qcu',q:'___ didn\'t you call me sooner?',o:['What','How','Why','When'],a:2,x:'Pourquoi → why.'},
+{th:'quest',t:'qcu',q:'___ berth is this? — It is Bob\'s berth.',o:['Who','Whose','Which','What'],a:1,x:'À qui → whose.'},
+{th:'quest',t:'qcu',q:'___ one is your bunk? — This one on the left.',o:['Which','Who','Whose','How'],a:0,x:'Lequel → which.'},
+{th:'quest',t:'qcu',q:'___ did you join the Navy? — 10 years ago.',o:['Where','When','Why','How'],a:1,x:'Quand → when.'},
+{th:'quest',t:'qcu',q:'How ___ do you run? — 3 times a week.',o:['long','often','much','far'],a:1,x:'Fréquence → how often.'},
+{th:'quest',t:'qcu',q:'How ___ is the load? — It weighs 100 kg.',o:['heavy','much','tall','deep'],a:0,x:'Poids → how heavy.'},
+{th:'quest',t:'qcu',q:'« Et si on allait au cinéma ? »',o:['How about going to the cinema?','How going to the cinema?','What going to the cinema?'],a:0,x:'How about / What about + V-ing.'},
+{th:'quest',t:'flash',q:'Traduis : « Comment allez-vous ? »',b:'How are you?'},
+{th:'quest',t:'flash',q:'Traduis : « Qu\'avez-vous fait le week-end dernier ? »',b:'What did you do last weekend?'},
+{th:'quest',t:'flash',q:'Traduis : « Est-il allé à terre pour chercher le matériel ? »',b:'Did he go ashore to get / fetch the equipment?'},
+{th:'quest',t:'flash',q:'Traduis : « Viendrez-vous avec nous à la prochaine escale ? »',b:'Will you come with us at the next port of call?'},
+{th:'pres',t:'flash',q:'Traduis : « Il est DETEC. Il travaille au CO. »',b:'He is a radar operator. He works in the CIC.'},
+{th:'pres',t:'flash',q:'Traduis : « J\'entends le bruit des vagues. »',b:'I hear the sound of waves.'},
+{th:'pret',t:'flash',q:'Traduis : « Il a été affecté sur le SNA Rubis pendant 10 ans. »',b:'He was assigned to SSN Rubis for 10 years.'},
+{th:'fut',t:'flash',q:'Traduis : « Je deviendrai DEASM. »',b:'I will become a sonar operator.'},
+// GRADES (fixes)
+{th:'grades',t:'qcu',q:'« Flag officers » désigne…',o:['les officiers généraux','les officiers supérieurs','les officiers subalternes','les officiers mariniers'],a:0,x:'OF-6 à OF-9.'},
+{th:'grades',t:'qcu',q:'« Senior officers » désigne…',o:['les officiers supérieurs','les officiers généraux','les officiers mariniers','l\'équipage'],a:0,x:'OF-3 à OF-5.'},
+{th:'grades',t:'qcu',q:'« Non Commissioned Officers (NCOs) » désigne…',o:['les officiers mariniers','les officiers subalternes','les engagés','les aspirants'],a:0,x:'OR-5 à OR-9.'},
+{th:'grades',t:'qcu',q:'« Junior officers » désigne…',o:['les officiers subalternes','les officiers supérieurs','les officiers mariniers','les matelots'],a:0,x:'OF-1 et OF-2.'},
+{th:'grades',t:'qcu',q:'« The crew » désigne…',o:['l\'équipage','l\'état-major','les officiers','le quart'],a:0,x:'The crew = l\'équipage (OR-1 à OR-4).'},
+{th:'grades',t:'qcm',q:'Coche les grades qui existent à la fois dans l\'US Navy et la Royal Navy avec le même nom.',o:['Captain','Commodore','Ensign','Commander','Midshipman','Leading Rate'],a:[0,3,4],x:'Commodore et Leading Rate sont Royal Navy ; Ensign est US Navy.'},
+];
+
+/* ---------- THÈMES ---------- */
+const TH=[
+{id:'grades',n:'Grades OTAN',g:'Lexique maritime'},
+...Object.entries(VOC).map(([id,v])=>({id,n:v.n,g:v.g})),
+{id:'pres',n:'Présent',g:'Grammaire'},{id:'pret',n:'Prétérit',g:'Grammaire'},{id:'irr',n:'Verbes irréguliers',g:'Grammaire'},
+{id:'fut',n:'Futur',g:'Grammaire'},{id:'quest',n:'Questions',g:'Grammaire'}];
+const TY=[['qcu','QCU'],['qcm','QCM'],['trou','Textes à trous'],['assoc','Associations'],['vf','Vrai / Faux'],['flash','Traductions (cartes)']];
+const TYN=Object.fromEntries(TY);
+
+/* ---------- OUTILS ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/won't/g,'will not').replace(/can't/g,'cannot').replace(/n't/g,' not')
+ .replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').normalize('NFD').replace(/[̀-ͯ]/g,'')
+ .replace(/\([^)]*\)/g,'').replace(/[.?!,;:]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const normV=s=>norm(s).replace(/^(to|the|a|an) /,'');
+const variants=en=>en.split('/').map(x=>x.trim()).filter(Boolean);
+const distract=(pool,right,key,n=3)=>sh(pool.filter(x=>x[key]&&x[key]!==right[key])).slice(0,n).map(x=>x[key]);
+const store={get(){try{return JSON.parse(localStorage.getItem('bsquiz')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('bsquiz',JSON.stringify(v))}catch(e){}}};
+
+/* ---------- GÉNÉRATEURS ---------- */
+function genVoc(th,type){
+ const d=VOC[th].d,w=pick(d),fr2en=Math.random()<.5;
+ if(type==='qcu'){const k=fr2en?'en':'fr',p=fr2en?'fr':'en',o=sh([w[k],...distract(d,w,k)]);
+  return{t:'qcu',q:fr2en?`Comment dit-on « ${w.fr} » en anglais ?`:`Que signifie « ${w.en} » ?`,o,a:o.indexOf(w[k]),x:`${w.en} = ${w.fr}`,id:th+w.en}}
+ if(type==='trou')return{t:'trou',q:`Traduis en anglais : « ${w.fr} »`,s:'___',a:[variants(w.en)],voc:1,w:1,x:`Réponse attendue : ${w.en}`,id:th+w.en};
+ if(type==='vf'){const t=Math.random()<.5,f=t?w.fr:pick(d.filter(x=>x!==w)).fr;
+  return{t:'vf',q:`« ${w.en} » signifie « ${f} ».`,a:t,x:`${w.en} = ${w.fr}`,id:th+w.en+t}}
+ if(type==='assoc'){const ps=sh(d).slice(0,4);return{t:'assoc',q:'Associe chaque terme anglais à sa traduction.',l:ps.map(p=>p.en),r:ps.map(p=>p.fr),x:ps.map(p=>`${p.en} = ${p.fr}`).join(' · '),id:th+ps.map(p=>p.en).join()}}
+ if(type==='qcm'){const ps=sh(d).slice(0,5);let ok=[];const o=ps.map((p,i)=>{const good=Math.random()<.5;if(good)ok.push(i);return `${p.en} = ${good?p.fr:pick(d.filter(x=>x!==p)).fr}`});
+  if(!ok.length){o[0]=`${ps[0].en} = ${ps[0].fr}`;ok=[0]}
+  return{t:'qcm',q:'Coche toutes les paires correctes.',o,a:ok,x:ps.map(p=>`${p.en} = ${p.fr}`).join(' · '),id:th+ps.map(p=>p.en).join()}}
+ if(type==='flash')return fr2en?{t:'flash',q:`Traduis en anglais : « ${w.fr} »`,b:w.en,id:th+w.en}:{t:'flash',q:`Traduis en français : « ${w.en} »`,b:w.fr,id:th+w.en};
+}
+function genGr(type){
+ const g=pick(GR.filter(x=>x.fr||x.rn)),R=Math.random();
+ if(type==='qcu'){
+  if(g.fr&&R<.4){const o=sh([g.us,...distract(GR,g,'us')]);return{t:'qcu',q:`Quel est l'équivalent US Navy de ${g.fr} (${g.code}) ?`,o,a:o.indexOf(g.us),x:`${g.code} · ${g.fr} · US : ${g.us} · RN : ${g.rn||'—'}`,id:'g1'+g.us}}
+  if(g.rn&&R<.7){const o=sh([...new Set([g.rn,...distract(GR,g,'rn',5)])].filter(x=>x)).slice(0,4);if(!o.includes(g.rn))o[0]=g.rn;const oo=sh(o);
+   return{t:'qcu',q:`Quel est l'équivalent Royal Navy de « ${g.us} » (US Navy, ${g.code}) ?`,o:oo,a:oo.indexOf(g.rn),x:`${g.code} · US : ${g.us} · RN : ${g.rn}`,id:'g2'+g.us}}
+  const o=sh([...new Set([g.code,...sh(GR.map(x=>x.code)).filter(c=>c!==g.code)])].slice(0,4));
+  return{t:'qcu',q:`Quel est le code OTAN de « ${g.us} » (US Navy) ?`,o,a:o.indexOf(g.code),x:`${g.us} = ${g.code}${g.fr?' = '+g.fr:''}`,id:'g3'+g.us}}
+ if(type==='trou'){const h=pick(GR.filter(x=>x.ab));return{t:'trou',q:`Abréviation US Navy de « ${h.us} » ?`,s:'___',a:[[h.ab]],x:`${h.us} = ${h.ab}`,id:'g4'+h.ab}}
+ if(type==='vf'){const h=pick(GR.filter(x=>x.fr)),t=Math.random()<.5,u=t?h.us:pick(GR.filter(x=>x.us!==h.us)).us;
+  return{t:'vf',q:`${h.fr} correspond à « ${u} » dans l'US Navy.`,a:t,x:`${h.fr} = ${h.us}`,id:'g5'+h.us+t}}
+ if(type==='assoc'){const ps=sh(GR.filter(x=>x.fr)).slice(0,4);return{t:'assoc',q:'Associe chaque grade français à son équivalent US Navy.',l:ps.map(p=>p.fr),r:ps.map(p=>p.us),x:ps.map(p=>`${p.fr} = ${p.us}`).join(' · '),id:'g6'+ps.map(p=>p.us).join()}}
+ if(type==='flash'){const h=pick(GR.filter(x=>x.fr));return{t:'flash',q:`US Navy et Royal Navy pour ${h.fr} ?`,b:`US : ${h.us}${h.ab?' ('+h.ab+')':''} · RN : ${h.rn||'—'}`,id:'g7'+h.us}}
+}
+function genIrr(type){
+ const v=pick(IRR);
+ if(type==='trou')return{t:'trou',q:`Prétérit et participe passé de « to ${v.inf} » (${v.fr}).`,s:'Prétérit ___ · Participe ___',a:[variants(v.pr).concat(v.pr),variants(v.pp).concat(v.pp)],x:`${v.inf} – ${v.pr} – ${v.pp}`,id:'i'+v.inf};
+ if(type==='qcu'){const o=sh([v.pr,...distract(IRR,v,'pr')]);return{t:'qcu',q:`Prétérit de « to ${v.inf} » ?`,o,a:o.indexOf(v.pr),x:`${v.inf} – ${v.pr} – ${v.pp}`,id:'i'+v.inf}}
+ if(type==='vf'){const t=Math.random()<.5,p=t?v.pp:pick(IRR.filter(x=>x.pp!==v.pp)).pp;return{t:'vf',q:`Le participe passé de « to ${v.inf} » est « ${p} ».`,a:t,x:`${v.inf} – ${v.pr} – ${v.pp}`,id:'i'+v.inf+t}}
+ if(type==='assoc'){const ps=sh(IRR).slice(0,4);return{t:'assoc',q:'Associe chaque infinitif à son prétérit.',l:ps.map(p=>p.inf),r:ps.map(p=>p.pr),x:ps.map(p=>`${p.inf} – ${p.pr}`).join(' · '),id:'i'+ps.map(p=>p.inf).join()}}
+ if(type==='qcm'){const ps=sh(IRR).slice(0,5);let ok=[];const o=ps.map((p,i)=>{const g=Math.random()<.5;if(g)ok.push(i);return `${p.inf} – ${g?p.pr:pick(IRR.filter(x=>x.pr!==p.pr)).pr} – ${p.pp}`});
+  if(!ok.length){o[0]=`${ps[0].inf} – ${ps[0].pr} – ${ps[0].pp}`;ok=[0]}
+  return{t:'qcm',q:'Coche les formes correctes.',o,a:ok,x:ps.map(p=>`${p.inf} – ${p.pr} – ${p.pp}`).join(' · '),id:'i'+ps.map(p=>p.inf).join()}}
+ if(type==='flash')return{t:'flash',q:`Les 3 formes de « ${v.fr} » ?`,b:`${v.inf} – ${v.pr} – ${v.pp}`,id:'i'+v.inf};
+}
+const GENT={voc:['qcu','qcm','trou','assoc','vf','flash'],grades:['qcu','trou','vf','assoc','flash'],irr:['qcu','qcm','trou','assoc','vf','flash']};
+
+function build(themes,types,n){
+ const by={};
+ for(const th of themes){
+  const fixed=sh(G.filter(g=>g.th===th&&types.includes(g.t))).map(g=>({...g}));
+  const gtypes=(VOC[th]?GENT.voc:GENT[th]||[]).filter(t=>types.includes(t));
+  const list=[...fixed],seen=new Set();
+  for(let k=0;gtypes.length&&k<n*3&&list.length<n+fixed.length;k++){
+   const ty=pick(gtypes),q=VOC[th]?genVoc(th,ty):th==='grades'?genGr(ty):genIrr(ty);
+   if(q&&!seen.has(q.id)){seen.add(q.id);list.push(q)}}
+  const l=sh(list).map(q=>({...q,th}));if(l.length)by[th]=l}
+ const keys=Object.keys(by),out=[];
+ while(out.length<n&&keys.some(k=>by[k].length))for(const k of sh(keys)){if(by[k].length&&out.length<n)out.push(by[k].shift())}
+ return out}
+
+/* ---------- ÉTAT ---------- */
+const app=document.getElementById('app'),flagsEl=document.getElementById('flags');
+const FC=['#d7263d','#ffffff','#f2b705','#1d6fb8','#111','#ffffff','#d7263d','#1d6fb8'];
+let S={themes:new Set(['mil','ship','pres']),types:new Set(TY.map(t=>t[0])),n:20},Q=[],i=0,score=0,errs=[],done=false,sel=null;
+function flags(p){flagsEl.innerHTML=Array.from({length:20},(_,k)=>`<span class="${k<p*20?'on':''}" style="background:${FC[k%8]}"></span>`).join('')}
+
+/* ---------- ACCUEIL ---------- */
+function home(){
+ flags(1);const st=store.get();
+ const groups=[...new Set(TH.map(t=>t.g))];
+ app.innerHTML=`<h2>Prépare ton entraînement</h2><p class="sub">Choisis tes thèmes, les types de questions et la longueur. Ton meilleur score par thème est gardé dans ce navigateur.</p>
+ <div class="lbl">Thèmes <button id="all">Tout sélectionner</button></div>
+ ${groups.map(g=>`<div class="grp">${esc(g)}</div><div class="chips">${TH.filter(t=>t.g===g).map(t=>{const s=st[t.id];
+  return `<button class="chip" data-th="${t.id}" aria-pressed="${S.themes.has(t.id)}">${esc(t.n)}${s?`<i>${s}%</i>`:''}</button>`}).join('')}</div>`).join('')}
+ <div class="lbl">Types de questions</div><div class="chips">${TY.map(([k,n])=>`<button class="chip" data-ty="${k}" aria-pressed="${S.types.has(k)}">${n}</button>`).join('')}</div>
+ <div class="lbl">Nombre de questions</div><div class="chips">${[10,20,40].map(n=>`<button class="chip" data-n="${n}" aria-pressed="${S.n===n}">${n}</button>`).join('')}</div>
+ <div class="row"><button class="go" id="start">Commencer</button><span class="warn" id="warn"></span></div>
+ <p class="hint">Astuce : touche Entrée pour valider puis passer à la suite. Les contractions (doesn't / does not) sont acceptées.</p>`;
+ app.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{const t=b.dataset.th;S.themes.has(t)?S.themes.delete(t):S.themes.add(t);b.setAttribute('aria-pressed',S.themes.has(t))});
+ app.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{const t=b.dataset.ty;S.types.has(t)?S.types.delete(t):S.types.add(t);b.setAttribute('aria-pressed',S.types.has(t))});
+ app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.n=+b.dataset.n;app.querySelectorAll('[data-n]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===S.n))});
+ document.getElementById('all').onclick=()=>{const all=S.themes.size===TH.length;S.themes=new Set(all?[]:TH.map(t=>t.id));home()};
+ document.getElementById('start').onclick=()=>{
+  const q=build([...S.themes],[...S.types],S.n);
+  if(!q.length){document.getElementById('warn').textContent='Aucune question pour cette sélection : ajoute un thème ou un type.';return}
+  start(q)}}
+function start(q){Q=q;i=0;score=0;errs=[];show()}
+
+/* ---------- QUESTION ---------- */
+function show(){
+ done=false;const q=Q[i],th=TH.find(t=>t.id===q.th);flags(i/Q.length);
+ let body='';
+ if(q.t==='qcu'||q.t==='qcm'){sel=q.t==='qcm'?new Set():null;
+  body=`<div class="opts">${q.o.map((o,k)=>`<button class="opt ${q.t==='qcm'?'multi':''}" data-k="${k}"><span class="k">${q.t==='qcm'?'':'ABCDEF'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>`}
+ if(q.t==='vf'){sel=null;body=`<div class="opts vf">${['Vrai','Faux'].map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${o[0]}</span><span>${o}</span></button>`).join('')}</div>`}
+ if(q.t==='trou'){let n=0;body=`<div class="trou">${esc(q.s).split('___').map((p,k,a)=>p+(k<a.length-1?`<input class="${q.w?'w':''}" data-b="${n++}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${n}">`:'')).join('')}</div>`}
+ if(q.t==='assoc'){q.ro=sh(q.r);body=q.l.map((l,k)=>`<div class="pair"><b>${esc(l)}</b><select data-p="${k}" aria-label="Traduction de ${esc(l)}"><option value="">Choisir…</option>${q.ro.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>`).join('')}
+ if(q.t==='flash')body=`<div class="flash" id="back" hidden>${esc(q.b)}</div>`;
+ const tag={qcu:'QCU · une seule réponse',qcm:'QCM · plusieurs réponses possibles',trou:'Texte à trous',vf:'Vrai ou faux',assoc:'Association',flash:'Carte de traduction'}[q.t];
+ app.innerHTML=`<div class="top"><span><b>${i+1}</b> / ${Q.length}</span><span>Score <b>${score}</b></span><button class="sec" id="quit">Quitter</button></div>
+ <div class="bar"><div style="width:${i/Q.length*100}%"></div></div>
+ <span class="tag">${esc(th.n)}</span><span class="tag">${tag}</span>
+ <p class="q">${esc(q.q)}</p>${body}<div id="fb"></div>
+ <div class="row" id="act">${q.t==='flash'?'<button class="go" id="rev">Retourner la carte</button>':'<button class="go" id="val">Valider</button>'}</div>`;
+ document.getElementById('quit').onclick=home;
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;const k=+b.dataset.k;
+  if(q.t==='qcm'){sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('sel')}
+  else{sel=k;app.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));if(q.t!=='qcm')check()}});
+ const v=document.getElementById('val');if(v)v.onclick=check;
+ const r=document.getElementById('rev');if(r)r.onclick=()=>{document.getElementById('back').hidden=false;
+  document.getElementById('act').innerHTML='<button class="go" id="y">Je savais</button><button class="sec" id="n">Je ne savais pas</button>';
+  document.getElementById('y').onclick=()=>result(true);document.getElementById('n').onclick=()=>result(false)};
+ const f=app.querySelector('input,select');if(f)f.focus();}
+
+function check(){
+ if(done)return;const q=Q[i];let ok=false;
+ if(q.t==='qcu'||q.t==='vf'){if(sel===null)return;const right=q.t==='vf'?(q.a?0:1):q.a;ok=sel===right;
+  app.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.k;if(k===right)b.classList.add('good');else if(k===sel)b.classList.add('bad')})}
+ if(q.t==='qcm'){if(!sel.size)return;const A=new Set(q.a);ok=A.size===sel.size&&[...A].every(k=>sel.has(k));
+  app.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.k;if(A.has(k))b.classList.add('good');else if(sel.has(k))b.classList.add('bad')})}
+ if(q.t==='trou'){const ins=[...app.querySelectorAll('input')];if(ins.every(x=>!x.value.trim()))return;const f=q.voc?normV:norm;ok=true;
+  ins.forEach((x,k)=>{const g=q.a[k].some(a=>f(a)===f(x.value));x.classList.add(g?'good':'bad');x.readOnly=true;if(!g)ok=false})}
+ if(q.t==='assoc'){const ss=[...app.querySelectorAll('select')];if(ss.some(s=>!s.value))return;ok=true;
+  ss.forEach(s=>{const g=s.value===q.r[+s.dataset.p];s.classList.add(g?'good':'bad');s.disabled=true;if(!g)ok=false})}
+ result(ok)}
+
+function result(ok){
+ done=true;const q=Q[i];if(ok)score++;else errs.push(q);
+ let rep='';
+ if(!ok){if(q.t==='qcu')rep=q.o[q.a];if(q.t==='vf')rep=q.a?'Vrai':'Faux';if(q.t==='qcm')rep=q.a.map(k=>q.o[k]).join(' · ');
+  if(q.t==='trou')rep=q.a.map(a=>a[0]).join(' / ');if(q.t==='assoc')rep='';if(q.t==='flash')rep=q.b}
+ const ex=q.x||'';
+ document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'ko'}"><b>${ok?'Correct !':'Pas tout à fait.'}</b>${!ok&&rep?`<p>Réponse : <b>${esc(rep)}</b></p>`:''}${ex?`<p>${esc(ex)}</p>`:''}</div>`;
+ document.getElementById('act').innerHTML=`<button class="go" id="next">${i+1<Q.length?'Question suivante':'Voir mon bilan'}</button>`;
+ const nx=document.getElementById('next');nx.onclick=next;nx.focus()}
+function next(){i++;i<Q.length?show():end()}
+
+/* ---------- BILAN ---------- */
+function end(){
+ flags(1);const pct=Math.round(score/Q.length*100),n20=Math.round(score/Q.length*200)/10;
+ const st=store.get(),per={};Q.forEach(q=>{per[q.th]=per[q.th]||{o:0,t:0};per[q.th].t++});
+ Q.forEach(q=>{if(!errs.includes(q))per[q.th].o++});
+ for(const[k,v]of Object.entries(per)){const p=Math.round(v.o/v.t*100);if(!st[k]||p>st[k])st[k]=p}store.set(st);
+ const msg=n20>=12?'Objectif 12/20 atteint, continue comme ça.':'Encore un effort : il faut 12/20 pour valider le stage.';
+ app.innerHTML=`<h2>Bilan de l'exercice</h2>
+ <div class="score"><div class="big">${n20}<small> / 20</small></div><div><b>${score} bonnes réponses sur ${Q.length}</b> (${pct} %)<br><span class="sub">${msg}</span></div></div>
+ ${Object.entries(per).map(([k,v])=>{const p=Math.round(v.o/v.t*100);return `<div class="pair" style="grid-template-columns:minmax(0,1fr) 3fr"><span>${esc(TH.find(t=>t.id===k).n)}</span><div class="bar" style="margin:0"><div style="width:${p}%;background:${p>=60?'var(--ok)':'var(--red)'}"></div></div></div>`}).join('')}
+ <div class="row">${errs.length?`<button class="go" id="redo">Refaire mes ${errs.length} erreur${errs.length>1?'s':''}</button>`:''}<button class="sec" id="again">Même sélection, nouvelles questions</button><button class="sec" id="h">Changer de thèmes</button></div>
+ ${errs.length?`<div class="lbl">À revoir</div>${errs.map(q=>`<div class="err"><b>${esc(q.q)}${q.s&&q.s!=='___'?' — '+esc(q.s):''}</b><span>${esc(q.t==='flash'?q.b:q.t==='qcu'?q.o[q.a]:q.t==='vf'?(q.a?'Vrai':'Faux'):q.t==='trou'?q.a.map(a=>a[0]).join(' / '):q.t==='qcm'?q.a.map(k=>q.o[k]).join(' · '):'')}</span>${q.x?`<div class="sub" style="margin:2px 0 0">${esc(q.x)}</div>`:''}</div>`).join('')}`:''}`;
+ const r=document.getElementById('redo');if(r)r.onclick=()=>start(sh(errs).map(q=>({...q})));
+ document.getElementById('again').onclick=()=>start(build([...S.themes],[...S.types],S.n));
+ document.getElementById('h').onclick=home}
+
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||!Q.length)return;const nx=document.getElementById('next'),v=document.getElementById('val');
+ if(nx&&document.activeElement!==nx){e.preventDefault();next()}else if(v&&!done){e.preventDefault();check()}});
+home();
+}
+</script>
+</body>
+</html>
