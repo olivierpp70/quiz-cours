@@ -1,0 +1,3400 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="200 questions ouvertes pour réviser la virtualisation, hors ligne et sans compte.">
+<title>Virtualisation · Atelier de révision</title>
+<style>
+:root{--fond:#f3f5f1;--surface:#fff;--texte:#192e2a;--secondaire:#556863;--bord:#d8e1da;--accent:#176647;--pale:#e5f2e9;--erreur:#a43125;--rose:#fff0eb;--ombre:0 12px 40px #173a2310;--focus:#ce7100;color-scheme:light}
+:root[data-apparence="sombre"]{--fond:#101c1a;--surface:#1a2a26;--texte:#ecf3ee;--secondaire:#b0c2b8;--bord:#3a5147;--accent:#91ddb2;--pale:#273f33;--erreur:#ffac98;--rose:#432c28;--ombre:none;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button,a,input,select,textarea{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button,.bouton{min-height:44px;border:1px solid var(--bord);border-radius:11px;padding:10px 17px;background:var(--surface);color:var(--texte);font-weight:650}button:hover:not(:disabled),.bouton:hover{border-color:var(--accent)}button.principal{background:var(--accent);border-color:var(--accent);color:var(--surface)}:root[data-apparence="sombre"] button.principal{color:#10261a}button.danger{color:var(--erreur)}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}a{color:var(--accent)}header,main,footer{max-width:1120px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:14px}.marque{font-weight:800;letter-spacing:-.7px;font-size:21px}.marque span{color:var(--accent)}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800;color:var(--accent)}h1{font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-2px;margin:12px 0 18px;max-width:760px}h2{font-size:23px;line-height:1.3;margin:0 0 16px}h3{font-size:18px;margin:0 0 10px}p{margin:8px 0 16px}.introduction{max-width:750px;color:var(--secondaire);font-size:18px}.carte{background:var(--surface);border:1px solid var(--bord);border-radius:20px;padding:26px;box-shadow:var(--ombre);margin-bottom:20px}.grille{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}.chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}.chiffre{background:var(--surface);border:1px solid var(--bord);border-radius:14px;padding:17px}.chiffre strong{display:block;font-size:30px;line-height:1.2}.petit,small{font-size:13px;color:var(--secondaire)}.ligne{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.entre{justify-content:space-between}.champs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}label{font-weight:650;display:block;margin-bottom:6px}input[type=search],select,textarea{width:100%;border:1px solid var(--bord);border-radius:10px;background:var(--fond);color:var(--texte);padding:12px}textarea{min-height:170px;resize:vertical;line-height:1.6}fieldset{border:0;margin:0;padding:0;min-width:0}fieldset legend{font-weight:650;margin-bottom:8px}.choix{display:flex;gap:10px;flex-wrap:wrap}.choix label{padding:9px 13px;border:1px solid var(--bord);border-radius:10px;font-weight:500;cursor:pointer}.choix input{accent-color:var(--accent)}.etiquette{display:inline-block;font-size:12px;font-weight:700;background:var(--pale);color:var(--accent);padding:4px 10px;border-radius:20px}.muted{color:var(--secondaire)}progress{width:100%;height:9px;accent-color:var(--accent);display:block;margin:20px 0 30px}.question{font-size:clamp(22px,3vw,30px);letter-spacing:-.5px;line-height:1.4;margin:22px 0}.session{max-width:860px;margin:auto}.correction{margin:22px 0;border-left:4px solid var(--accent);padding:18px;background:var(--pale);border-radius:0 12px 12px 0}.correction.rate{border-color:var(--erreur);background:var(--rose)}.mots{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.mot{font-size:13px;border:1px solid var(--bord);border-radius:8px;padding:4px 8px;background:var(--surface)}.mot.absent{color:var(--erreur)}.mot.present{color:var(--accent)}.avertissement{background:var(--rose);border:1px solid var(--erreur);padding:14px;border-radius:12px;margin-bottom:20px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bord)}th{color:var(--secondaire);font-weight:600}.tableau{overflow-x:auto}details{margin-top:16px}summary{cursor:pointer;font-weight:650;min-height:40px}footer{font-size:13px;color:var(--secondaire);padding-bottom:40px}.vide{padding:16px;background:var(--fond);border-radius:10px}#message{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--texte);color:var(--surface);padding:12px 20px;border-radius:12px;max-width:90vw;z-index:5;box-shadow:var(--ombre)}[hidden]{display:none!important}.schema{font:14px/1.8 ui-monospace,monospace;white-space:pre-wrap;background:var(--fond);padding:15px;border-radius:10px}.score{font-size:44px;line-height:1.2;font-weight:800;color:var(--accent)}.relecture{border-top:1px solid var(--bord);padding:22px 0}.relecture blockquote{margin:12px 0;padding:12px;border-left:3px solid var(--bord);white-space:pre-wrap;overflow-wrap:anywhere}.pleine{grid-column:1/-1}.outils{margin:18px 0}.aide{border-left:3px solid var(--bord);padding-left:14px}.barre{height:5px;border-radius:4px;background:var(--bord);margin-top:7px}.barre i{display:block;height:100%;background:var(--accent);border-radius:4px}@media(max-width:720px){header,main,footer{padding:18px}.grille{grid-template-columns:1fr}.carte{padding:20px}.chiffres{grid-template-columns:1fr 1fr}.champs{grid-template-columns:1fr}h1{letter-spacing:-1px}.ligne.actions button{flex:1}.marque{font-size:18px}.chiffre strong{font-size:26px}th,td{padding:8px 5px}header button{padding:8px 12px}}
+@media(prefers-reduced-motion:no-preference){button{transition:border-color .15s,background .15s}}
+</style></head>
+<body>
+<header><div class="marque"><span>▧</span> Virtualisation <span class="petit">/ BS SYNUM</span></div><button id="apparence" aria-label="Changer l’apparence">☾ Sombre</button></header>
+<main>
+<div id="stockage-indisponible" class="avertissement" role="alert" hidden>La sauvegarde locale est indisponible. La progression reste en mémoire pour cette page : exporte-la avant de fermer.</div>
+<section id="accueil">
+<div class="eyebrow">Atelier de révision · 200 questions ouvertes</div><h1>Comprendre.<br>Expliquer. Retenir.</h1>
+<p class="introduction">Réponds avec tes mots. Retrouve les notions essentielles dans la correction et consolide tes acquis, une session à la fois.</p>
+<div id="chiffres" class="chiffres"></div>
+<div class="grille"><section class="carte"><h2>Ta prochaine session</h2><p class="muted">Jusqu’à 20 questions sans doublon. Les erreurs à retravailler passent en premier.</p>
+<fieldset><legend>Correction</legend><div class="choix"><label><input type="radio" name="correction" value="apprentissage" checked> Apprentissage · immédiate</label><label><input type="radio" name="correction" value="examen"> Examen · à la fin</label></div></fieldset>
+<div class="champs"><div><label for="selection">Questions à travailler</label><select id="selection"><option value="toutes">Toute la banque</option><option value="erreurs">Mes erreurs à retravailler</option><option value="prioritaires">Les 9 prioritaires</option><option value="non-acquises">Non acquises</option></select></div><div><label for="theme">Thème</label><select id="theme"><option value="">Tous les thèmes</option></select></div><div class="pleine"><label for="recherche">Rechercher dans les questions</label><input id="recherche" type="search" placeholder="Ex. snapshot, NAT, disque…" autocomplete="off"><small>Ce filtre porte sur les énoncés et les thèmes, sans afficher les réponses.</small></div></div>
+<p id="effectif" class="petit" aria-live="polite"></p><button id="commencer" class="principal">Commencer la session →</button>
+</section><aside class="carte"><div class="eyebrow">Une méthode simple</div><h2 style="margin-top:12px">Deux réussites de suite.</h2><p>Une question devient <strong>acquise après deux bonnes réponses consécutives</strong>. Une erreur remet sa série à zéro et la rend prioritaire pour les sessions suivantes.</p><p>La correction repère des mots-clés et leurs variantes, sans comprendre toute la phrase. Compare ta réponse au modèle et rectifie le verdict si nécessaire.</p><div class="aide petit">Pour les schémas, écris les couches du bas vers le haut, par exemple avec des flèches. Une réponse vide compte comme une erreur.</div><details><summary>Les neuf priorités</summary><p class="petit">Caractéristiques · cinq familles · avantages et inconvénients · schémas type 1/2 · exemples · réseaux VMware · Thick/Thin · VMDK/VMX · snapshots.</p></details></aside>
+<section class="carte pleine"><div class="ligne entre"><h2>Progression par thème</h2><span class="petit">Calculée sur tes réponses validées</span></div><div class="tableau"><table><caption class="petit" style="text-align:left">Une acquisition reflète le verdict enregistré, automatique ou rectifié.</caption><thead><tr><th scope="col">Thème</th><th scope="col">Acquises</th><th scope="col">Réponses</th><th scope="col">Réussite</th></tr></thead><tbody id="statistiques"></tbody></table></div></section>
+<section class="carte pleine"><h2>Emporter ta progression</h2><p class="muted">Sauvegarde automatique dans ce navigateur. Transfère-la entre ton téléphone et ton ordinateur avec un fichier JSON.</p><div class="ligne"><button id="exporter">↓ Exporter en JSON</button><button id="importer">↑ Importer un JSON</button><input id="fichier" type="file" accept=".json,application/json" hidden><button id="reinitialiser" class="danger">Réinitialiser la progression</button></div><p class="petit" id="derniere-sauvegarde"></p></section></div>
+</section>
+<section id="session" class="session" hidden aria-label="Session de révision"><div class="ligne entre"><span id="position" class="petit"></span><button id="quitter">Quitter la session</button></div><progress id="avancement" value="0" max="20" aria-label="Avancement de la session"></progress><article class="carte"><div class="ligne entre"><span id="theme-question" class="etiquette"></span><span id="priorite" class="etiquette" hidden>★ Prioritaire</span></div><h2 id="enonce" class="question" tabindex="-1"></h2><label for="reponse">Ta réponse</label><textarea id="reponse" maxlength="6000" placeholder="Explique avec tes mots…" aria-describedby="consigne"></textarea><p id="consigne" class="petit">Pas besoin d’une phrase identique au cours. Les notions comptent ; accents et majuscules sont ignorés.</p><div id="retour" aria-live="polite"></div><div class="ligne actions"><button id="valider" class="principal">Vérifier ma réponse</button><button id="suivant" class="principal" hidden>Question suivante →</button></div></article><p id="memo-session" class="petit"></p></section>
+<section id="bilan" class="session" hidden><div class="carte"><div class="eyebrow">Session terminée</div><h1 style="font-size:38px">Un pas de plus.</h1><p id="score" class="score" aria-live="polite"></p><p id="resume-bilan"></p><div class="ligne"><button id="retour-accueil" class="principal">Retour aux révisions</button><button id="reprendre-erreurs">Retravailler ces erreurs</button></div><p class="petit">Les corrections ci-dessous permettent de rectifier chaque verdict sans compter deux fois une réponse.</p></div><div id="corrections" class="carte"></div></section>
+<details class="carte" id="informations"><summary>Fonctionnement, limites et références</summary><p>Banque issue des 200 questions de la conversation « Accéder à Virtualisation ». Les neuf premiers sujets sont ceux identifiés comme prioritaires. Les supports originaux n’étant pas disponibles, les réponses doivent être confrontées à ton cours, notamment les familles retenues et les détails de fichiers VMware selon les versions.</p><p>La détection par mots-clés est une aide à la correction : elle peut accepter une phrase contradictoire ou refuser un synonyme. Elle vérifie les notions prévues et, pour les schémas, l’ordre des couches. Elle ne juge pas la qualité d’une explication. Le verdict peut être rectifié après lecture de la correction.</p><p>Tout fonctionne dans ce fichier, sans bibliothèque, compte ni connexion réseau. Télécharge le fichier, puis ouvre-le dans un navigateur pour l’utiliser hors ligne. Une page hébergée visitée une fois n’est pas garantie accessible ensuite hors ligne. Sur mobile, ouvre le fichier téléchargé avec un navigateur compatible plutôt qu’un simple aperçu.</p><p>La progression est locale à ce navigateur, à ce profil et à l’adresse de la page. Elle ne se synchronise pas. Le mode privé, un nettoyage des données, un déplacement du fichier ou un changement d’adresse peuvent la faire disparaître ou la rendre inaccessible. La persistance des fichiers ouverts en file:// varie selon le navigateur : utilise l’export JSON. Une session d’examen inachevée n’est pas enregistrée ; en apprentissage, chaque verdict l’est.</p><p>Pour héberger : déposer <strong>virtualisation.html</strong> dans le dossier public du site, puis ouvrir son URL. Aucun serveur applicatif n’est requis.</p><p>Références techniques consultées : <a href="https://knowledge.broadcom.com/external/article?legacyId=1006480" target="_blank" rel="noopener noreferrer">Réseaux Workstation — Broadcom</a> ; <a href="https://knowledge.broadcom.com/external/article?legacyId=1025279" target="_blank" rel="noopener noreferrer">Bonnes pratiques des snapshots — Broadcom</a> ; <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/architecture" target="_blank" rel="noopener noreferrer">Architecture Hyper-V — Microsoft</a> ; <a href="https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/features-terminology" target="_blank" rel="noopener noreferrer">Terminologie Hyper-V — Microsoft</a>. Ces liens sont facultatifs ; le contenu et la correction restent disponibles hors ligne.</p></details>
+</main><footer>Révision BS SYNUM · Réponses ouvertes · 200 questions · Données conservées sur ton appareil.</footer><div id="message" role="status" hidden></div>
+<script>
+'use strict';
+const banque = [
+  {
+    "numero": 1,
+    "question": "Donner trois caractéristiques de la virtualisation.",
+    "reponse": "Isolation, encapsulation et indépendance matérielle.",
+    "notions": [
+      [
+        "isolation",
+        "isolées"
+      ],
+      [
+        "encapsulation",
+        "fichiers"
+      ],
+      [
+        "independance materielle",
+        "indépendant du matériel"
+      ]
+    ],
+    "theme": "Priorités",
+    "prioritaire": true
+  },
+  {
+    "numero": 2,
+    "question": "Citer cinq types de virtualisation.",
+    "reponse": "Serveurs, postes de travail, applications, stockage et réseau.",
+    "notions": [
+      [
+        "serveur"
+      ],
+      [
+        "poste",
+        "bureau",
+        "vdi"
+      ],
+      [
+        "application"
+      ],
+      [
+        "stockage"
+      ],
+      [
+        "reseau"
+      ]
+    ],
+    "theme": "Priorités",
+    "prioritaire": true
+  },
+  {
+    "numero": 3,
+    "question": "Donner deux avantages et deux inconvénients de la virtualisation.",
+    "reponse": "Avantages : consolidation et souplesse de déploiement. Inconvénients : contention des ressources et impact collectif d'une panne hôte.",
+    "notions": [
+      [
+        "consolidation",
+        "reduction du materiel"
+      ],
+      [
+        "souplesse",
+        "flexibilite",
+        "deploiement rapide"
+      ],
+      [
+        "contention",
+        "partage des ressources",
+        "surcharge"
+      ],
+      [
+        "panne hote",
+        "panne physique",
+        "point de defaillance"
+      ]
+    ],
+    "theme": "Priorités",
+    "prioritaire": true
+  },
+  {
+    "numero": 4,
+    "question": "Réaliser les schémas des hyperviseurs de type 1 et de type 2.",
+    "reponse": "Du bas vers le haut : type 1 = matériel → hyperviseur → systèmes invités → applications. Type 2 = matériel → système hôte → hyperviseur → systèmes invités → applications.",
+    "notions": [
+      [
+        "type 1: materiel > hyperviseur > invite"
+      ],
+      [
+        "type 2: materiel > hote > hyperviseur > invite"
+      ]
+    ],
+    "theme": "Priorités",
+    "prioritaire": true
+  },
+  {
+    "numero": 5,
+    "question": "Donner des exemples d'hyperviseurs de type 1 et de type 2.",
+    "reponse": "Type 1 : ESXi, Hyper-V, Xen. Type 2 : Workstation, VirtualBox, Fusion.",
+    "notions": [
+      [
+        "esxi",
+        "hyper v",
+        "xen"
+      ],
+      [
+        "workstation",
+        "virtualbox",
+        "fusion"
+      ]
+    ],
+    "theme": "Priorités",
+    "prioritaire": true
+  },
+  {
+    "numero": 6,
+    "question": "Citer et expliquer les trois types de réseaux VMware Workstation.",
+    "reponse": "Bridged relie la VM au LAN physique ; NAT traduit ses adresses pour sortir via l’hôte ; Host-only crée un réseau privé hôte–VM sans accès externe par défaut.",
+    "notions": [
+      [
+        "bridged",
+        "pont"
+      ],
+      [
+        "reseau physique",
+        "lan"
+      ],
+      [
+        "nat"
+      ],
+      [
+        "traduction",
+        "traduit"
+      ],
+      [
+        "host only"
+      ],
+      [
+        "prive",
+        "isole"
+      ]
+    ],
+    "theme": "Priorités",
+    "prioritaire": true
+  },
+  {
+    "numero": 7,
+    "question": "Expliquer la différence entre le Thick Provisioning et le Thin Provisioning.",
+    "reponse": "Thick réserve la capacité physique prévue dès la création ; Thin consomme progressivement l’espace selon les écritures. Surveiller la capacité réelle en Thin.",
+    "notions": [
+      [
+        "thick"
+      ],
+      [
+        "reserve",
+        "prealloue"
+      ],
+      [
+        "thin"
+      ],
+      [
+        "progressif",
+        "a la demande"
+      ]
+    ],
+    "theme": "Priorités",
+    "prioritaire": true
+  },
+  {
+    "numero": 8,
+    "question": "Donner les extensions des fichiers de disque virtuel et de configuration d'une machine virtuelle VMware.",
+    "reponse": "Le disque virtuel utilise .vmdk ; la configuration utilise .vmx.",
+    "notions": [
+      [
+        "vmdk"
+      ],
+      [
+        "vmx"
+      ]
+    ],
+    "theme": "Priorités",
+    "prioritaire": true
+  },
+  {
+    "numero": 9,
+    "question": "Expliquer ce qu'est un snapshot et donner les bonnes pratiques associées.",
+    "reponse": "Un snapshot est un point de retour dépendant des disques de base, avec mémoire en option. Le garder brièvement, surveiller l’espace, le supprimer via l’hyperviseur et conserver une sauvegarde indépendante.",
+    "notions": [
+      [
+        "point de retour",
+        "etat a un instant",
+        "instantane"
+      ],
+      [
+        "depend",
+        "disque de base"
+      ],
+      [
+        "court",
+        "temporaire",
+        "brievement"
+      ],
+      [
+        "espace"
+      ],
+      [
+        "sauvegarde"
+      ]
+    ],
+    "theme": "Priorités",
+    "prioritaire": true
+  },
+  {
+    "numero": 10,
+    "question": "Qu'est-ce que la virtualisation ?",
+    "reponse": "La virtualisation abstrait des ressources physiques pour créer des environnements logiques isolés.",
+    "notions": [
+      [
+        "abstraction",
+        "abstrait",
+        "ressources virtuelles",
+        "environnement virtuel"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 11,
+    "question": "Qu'est-ce qu'une machine virtuelle ?",
+    "reponse": "Une VM est un ordinateur logiciel avec des ressources virtuelles, exécutant son propre système invité.",
+    "notions": [
+      [
+        "ordinateur logiciel",
+        "machine logicielle",
+        "ordinateur virtuel"
+      ],
+      [
+        "systeme",
+        "os"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 12,
+    "question": "Que signifie VM ?",
+    "reponse": "VM signifie Virtual Machine, soit machine virtuelle.",
+    "notions": [
+      [
+        "virtual machine",
+        "machine virtuelle"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 13,
+    "question": "Qu'est-ce qu'une machine physique ?",
+    "reponse": "Une machine physique est un ordinateur matériel réel : processeur, mémoire, stockage et périphériques.",
+    "notions": [
+      [
+        "materiel",
+        "ordinateur reel",
+        "physique"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 14,
+    "question": "Quelle est la différence entre une machine physique et une machine virtuelle ?",
+    "reponse": "La machine physique repose sur du matériel réel ; la VM dispose de matériel virtuel fourni par un hyperviseur.",
+    "notions": [
+      [
+        "materiel reel",
+        "physique"
+      ],
+      [
+        "virtuel",
+        "hyperviseur"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 15,
+    "question": "Qu'est-ce qu'une machine hôte ?",
+    "reponse": "L’hôte est la machine physique qui fournit les ressources aux VM.",
+    "notions": [
+      [
+        "machine physique",
+        "ordinateur physique"
+      ],
+      [
+        "heberge",
+        "fournit",
+        "ressources"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 16,
+    "question": "Qu'est-ce qu'une machine invitée ?",
+    "reponse": "L’invitée est la machine virtuelle exécutée sur l’hôte.",
+    "notions": [
+      [
+        "machine virtuelle",
+        "vm"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 17,
+    "question": "Qu'est-ce qu'un système d'exploitation hôte ?",
+    "reponse": "Le système hôte gère l’ordinateur physique et accueille un hyperviseur hébergé de type 2.",
+    "notions": [
+      [
+        "systeme",
+        "os"
+      ],
+      [
+        "physique",
+        "hyperviseur",
+        "type 2"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 18,
+    "question": "Qu'est-ce qu'un système d'exploitation invité ?",
+    "reponse": "Le système invité est le système d’exploitation installé dans une VM.",
+    "notions": [
+      [
+        "systeme",
+        "os"
+      ],
+      [
+        "vm",
+        "machine virtuelle"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 19,
+    "question": "Qu'est-ce que la consolidation de serveurs ?",
+    "reponse": "La consolidation regroupe plusieurs serveurs logiques sur moins de serveurs physiques.",
+    "notions": [
+      [
+        "plusieurs",
+        "regroupe"
+      ],
+      [
+        "physique"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 20,
+    "question": "Qu'est-ce que l'isolation des machines virtuelles ?",
+    "reponse": "L’isolation sépare les environnements invités et limite les interférences ; elle ne garantit pas une sécurité absolue.",
+    "notions": [
+      [
+        "separe",
+        "independant",
+        "cloisonne"
+      ],
+      [
+        "vm",
+        "invite",
+        "environnement"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 21,
+    "question": "Qu'est-ce que l'encapsulation d'une machine virtuelle ?",
+    "reponse": "L’encapsulation représente une VM et son état dans un ensemble de fichiers manipulables.",
+    "notions": [
+      [
+        "fichier"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 22,
+    "question": "Que signifie l'indépendance matérielle d'une machine virtuelle ?",
+    "reponse": "La VM utilise du matériel virtuel, ce qui facilite son déplacement entre hôtes compatibles.",
+    "notions": [
+      [
+        "materiel virtuel",
+        "abstraction"
+      ],
+      [
+        "compatible",
+        "deplacement",
+        "portable",
+        "migration"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 23,
+    "question": "Quelles ressources physiques peuvent être virtualisées ?",
+    "reponse": "On virtualise notamment CPU, mémoire, stockage et réseau.",
+    "notions": [
+      [
+        "cpu",
+        "processeur"
+      ],
+      [
+        "memoire",
+        "ram"
+      ],
+      [
+        "stockage",
+        "disque"
+      ],
+      [
+        "reseau"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 24,
+    "question": "Peut-on exécuter plusieurs systèmes d'exploitation sur une même machine physique ?",
+    "reponse": "Oui, plusieurs systèmes invités peuvent s’exécuter simultanément grâce à l’hyperviseur.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "hyperviseur"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 25,
+    "question": "Deux machines virtuelles peuvent-elles utiliser des systèmes d'exploitation différents ?",
+    "reponse": "Oui, des VM distinctes peuvent exécuter des systèmes différents, selon la compatibilité.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "different",
+        "windows et linux"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 26,
+    "question": "Une machine virtuelle possède-t-elle nécessairement son propre processeur physique ?",
+    "reponse": "Non. Le vCPU est ordonnancé sur les processeurs physiques ; un processeur dédié n’est pas obligatoire.",
+    "notions": [
+      [
+        "non"
+      ],
+      [
+        "partage",
+        "ordonnance",
+        "vcpu"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 27,
+    "question": "Pourquoi utilise-t-on la virtualisation dans les entreprises ?",
+    "reponse": "Pour consolider, mieux utiliser les ressources et faciliter le déploiement et l’administration.",
+    "notions": [
+      [
+        "consolid",
+        "ressources"
+      ],
+      [
+        "deploiement",
+        "administration",
+        "gestion"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 28,
+    "question": "Pourquoi la virtualisation est-elle intéressante pour réaliser des essais ?",
+    "reponse": "Elle permet des environnements de test séparés, recréables et restaurables.",
+    "notions": [
+      [
+        "test",
+        "essai"
+      ],
+      [
+        "isole",
+        "separe",
+        "restaura",
+        "recre"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 29,
+    "question": "La virtualisation supprime-t-elle le besoin de matériel physique ?",
+    "reponse": "Non. Toute VM dépend de ressources physiques réelles.",
+    "notions": [
+      [
+        "non"
+      ],
+      [
+        "materiel",
+        "physique"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 30,
+    "question": "Quel risque présente la panne d'un serveur hébergeant plusieurs machines virtuelles ?",
+    "reponse": "La panne peut interrompre toutes les VM de cet hôte ; la haute disponibilité peut ensuite les redémarrer ailleurs.",
+    "notions": [
+      [
+        "toutes",
+        "plusieurs",
+        "ensemble"
+      ],
+      [
+        "arret",
+        "interruption",
+        "interromp",
+        "indisponib"
+      ]
+    ],
+    "theme": "Généralités",
+    "prioritaire": false
+  },
+  {
+    "numero": 31,
+    "question": "Qu'est-ce que la virtualisation de serveurs ?",
+    "reponse": "Elle exécute plusieurs serveurs virtuels sur un ou plusieurs hôtes physiques.",
+    "notions": [
+      [
+        "serveur"
+      ],
+      [
+        "virtuel"
+      ],
+      [
+        "physique"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 32,
+    "question": "Qu'est-ce que la virtualisation de postes de travail ?",
+    "reponse": "Elle héberge des bureaux virtuels accessibles aux utilisateurs depuis leurs terminaux.",
+    "notions": [
+      [
+        "bureau",
+        "poste"
+      ],
+      [
+        "virtuel",
+        "distant"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 33,
+    "question": "Qu'est-ce que la virtualisation d'applications ?",
+    "reponse": "Elle sépare l’application de certains détails de son installation locale, grâce à une couche d’abstraction.",
+    "notions": [
+      [
+        "application"
+      ],
+      [
+        "isole",
+        "separe",
+        "abstraction"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 34,
+    "question": "Qu'est-ce que la virtualisation de stockage ?",
+    "reponse": "Elle présente une vue logique de capacités de stockage physiques.",
+    "notions": [
+      [
+        "stockage"
+      ],
+      [
+        "logique",
+        "abstraction",
+        "regroupe"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 35,
+    "question": "Qu'est-ce que la virtualisation de réseau ?",
+    "reponse": "Elle crée des équipements et réseaux logiques au-dessus d’une infrastructure physique.",
+    "notions": [
+      [
+        "reseau"
+      ],
+      [
+        "logique",
+        "virtuel"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 36,
+    "question": "Que signifie VDI ?",
+    "reponse": "VDI signifie Virtual Desktop Infrastructure.",
+    "notions": [
+      [
+        "virtual desktop infrastructure",
+        "infrastructure de bureaux virtuels"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 37,
+    "question": "Quel est le principe du VDI ?",
+    "reponse": "Les bureaux s’exécutent sur une infrastructure centralisée ; l’utilisateur y accède à distance.",
+    "notions": [
+      [
+        "bureau"
+      ],
+      [
+        "centralise",
+        "serveur"
+      ],
+      [
+        "distance"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 38,
+    "question": "Quelle est la différence entre virtualisation de serveurs et de postes de travail ?",
+    "reponse": "La première héberge des services serveurs ; la seconde fournit des bureaux utilisateurs.",
+    "notions": [
+      [
+        "serveur",
+        "service"
+      ],
+      [
+        "bureau",
+        "poste",
+        "utilisateur"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 39,
+    "question": "Quel type de virtualisation permet de regrouper plusieurs espaces de stockage ?",
+    "reponse": "La virtualisation du stockage.",
+    "notions": [
+      [
+        "stockage"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 40,
+    "question": "Quel type de virtualisation permet de créer des commutateurs virtuels ?",
+    "reponse": "La virtualisation de réseau.",
+    "notions": [
+      [
+        "reseau"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 41,
+    "question": "Quel type de virtualisation permet de faire fonctionner plusieurs serveurs sur une seule machine physique ?",
+    "reponse": "La virtualisation de serveurs.",
+    "notions": [
+      [
+        "serveur"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 42,
+    "question": "Quel type de virtualisation permet d'accéder à un bureau distant hébergé sur un serveur ?",
+    "reponse": "La virtualisation de postes de travail, notamment le VDI.",
+    "notions": [
+      [
+        "poste",
+        "bureau",
+        "vdi"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 43,
+    "question": "Qu'est-ce qu'un conteneur informatique ?",
+    "reponse": "Un conteneur est un environnement de processus isolés avec les dépendances d’une application, partageant généralement le noyau hôte.",
+    "notions": [
+      [
+        "processus",
+        "application"
+      ],
+      [
+        "isole"
+      ],
+      [
+        "noyau"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 44,
+    "question": "Quelle est la principale différence entre un conteneur et une machine virtuelle ?",
+    "reponse": "Une VM dispose de son propre noyau invité ; les conteneurs partagent généralement le noyau de leur hôte.",
+    "notions": [
+      [
+        "vm"
+      ],
+      [
+        "propre noyau",
+        "noyau invite"
+      ],
+      [
+        "conteneur"
+      ],
+      [
+        "partag"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 45,
+    "question": "Les conteneurs partagent-ils le noyau du système hôte ?",
+    "reponse": "Oui, les conteneurs classiques partagent le noyau de l’hôte ; une couche VM peut toutefois les héberger.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "noyau"
+      ]
+    ],
+    "theme": "Familles",
+    "prioritaire": false
+  },
+  {
+    "numero": 46,
+    "question": "Qu'est-ce qu'un hyperviseur ?",
+    "reponse": "Un hyperviseur est la couche qui crée, exécute et gère les machines virtuelles.",
+    "notions": [
+      [
+        "couche",
+        "logiciel"
+      ],
+      [
+        "vm",
+        "machine virtuelle"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 47,
+    "question": "Quel est le rôle principal d'un hyperviseur ?",
+    "reponse": "Il partage et arbitre les ressources physiques entre les VM en assurant leur isolation.",
+    "notions": [
+      [
+        "ressource"
+      ],
+      [
+        "partage",
+        "repart",
+        "arbitr"
+      ],
+      [
+        "isol"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 48,
+    "question": "Quels sont les deux types d'hyperviseurs ?",
+    "reponse": "Type 1, dit bare metal, et type 2, dit hébergé.",
+    "notions": [
+      [
+        "type 1"
+      ],
+      [
+        "type 2"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 49,
+    "question": "Qu'est-ce qu'un hyperviseur de type 1 ?",
+    "reponse": "Le type 1 s’exécute directement sur le matériel, sous les systèmes invités.",
+    "notions": [
+      [
+        "direct"
+      ],
+      [
+        "materiel"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 50,
+    "question": "Qu'est-ce qu'un hyperviseur de type 2 ?",
+    "reponse": "Le type 2 s’exécute au-dessus d’un système d’exploitation hôte.",
+    "notions": [
+      [
+        "systeme hote",
+        "os hote"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 51,
+    "question": "Que signifie Bare Metal ?",
+    "reponse": "Bare metal signifie directement sur le matériel, sans système hôte généraliste en dessous.",
+    "notions": [
+      [
+        "direct"
+      ],
+      [
+        "materiel"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 52,
+    "question": "Quel type d'hyperviseur fonctionne directement sur le matériel ?",
+    "reponse": "L’hyperviseur de type 1.",
+    "notions": [
+      [
+        "type 1"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 53,
+    "question": "Quel type d'hyperviseur nécessite un système d'exploitation hôte ?",
+    "reponse": "L’hyperviseur de type 2.",
+    "notions": [
+      [
+        "type 2"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 54,
+    "question": "À quel type appartient VMware ESXi ?",
+    "reponse": "VMware ESXi est de type 1.",
+    "notions": [
+      [
+        "type 1"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 55,
+    "question": "À quel type appartient VMware Workstation ?",
+    "reponse": "VMware Workstation est classé type 2.",
+    "notions": [
+      [
+        "type 2"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 56,
+    "question": "À quel type appartient Microsoft Hyper-V ?",
+    "reponse": "Hyper-V possède une architecture de type 1 ; Windows s’exécute dans la partition racine au-dessus de l’hyperviseur.",
+    "notions": [
+      [
+        "type 1"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 57,
+    "question": "À quel type appartient Oracle VirtualBox ?",
+    "reponse": "Oracle VirtualBox est classé type 2.",
+    "notions": [
+      [
+        "type 2"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 58,
+    "question": "À quel type appartient Xen ?",
+    "reponse": "Xen est de type 1.",
+    "notions": [
+      [
+        "type 1"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 59,
+    "question": "À quel type appartient VMware Fusion ?",
+    "reponse": "VMware Fusion est classé type 2.",
+    "notions": [
+      [
+        "type 2"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 60,
+    "question": "Quel type d'hyperviseur utilise-t-on généralement dans les centres de données ?",
+    "reponse": "Le type 1 est généralement utilisé dans les centres de données.",
+    "notions": [
+      [
+        "type 1"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 61,
+    "question": "Quel type d'hyperviseur utilise-t-on généralement pour effectuer des essais sur un ordinateur personnel ?",
+    "reponse": "Le type 2 convient généralement à un laboratoire sur PC personnel.",
+    "notions": [
+      [
+        "type 2"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 62,
+    "question": "Quels sont les avantages d'un hyperviseur de type 1 ?",
+    "reponse": "Accès direct au matériel et architecture adaptée à l’isolation et aux charges de production ; les performances dépendent du contexte.",
+    "notions": [
+      [
+        "direct",
+        "performan"
+      ],
+      [
+        "production",
+        "isolation"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 63,
+    "question": "Quels sont les avantages d'un hyperviseur de type 2 ?",
+    "reponse": "Installation pratique sur un OS existant et usage souple pour les essais.",
+    "notions": [
+      [
+        "installation",
+        "os existant"
+      ],
+      [
+        "test",
+        "essai",
+        "souple"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 64,
+    "question": "Quels sont les inconvénients d'un hyperviseur de type 2 ?",
+    "reponse": "Il dépend du système hôte et de ses ressources, avec une couche logicielle supplémentaire.",
+    "notions": [
+      [
+        "depend",
+        "systeme hote"
+      ],
+      [
+        "couche",
+        "surcharge"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 65,
+    "question": "Pourquoi un hyperviseur doit-il gérer les ressources matérielles ?",
+    "reponse": "Pour arbitrer la concurrence et répartir CPU, mémoire et entrées-sorties entre les VM.",
+    "notions": [
+      [
+        "repart",
+        "partage",
+        "arbitr"
+      ],
+      [
+        "ressource",
+        "cpu",
+        "memoire"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 66,
+    "question": "Un hyperviseur est-il un système d'exploitation invité ?",
+    "reponse": "Non, il exécute et gère les systèmes invités ; il n’est pas l’un d’eux.",
+    "notions": [
+      [
+        "non"
+      ],
+      [
+        "gere",
+        "execute"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 67,
+    "question": "Quel composant assure l'isolation entre les machines virtuelles ?",
+    "reponse": "L’hyperviseur assure l’isolation principale des VM, avec les mécanismes matériels et la configuration.",
+    "notions": [
+      [
+        "hyperviseur"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 68,
+    "question": "Un hyperviseur peut-il gérer plusieurs machines virtuelles simultanément ?",
+    "reponse": "Oui, dans la limite des ressources et des capacités de la plateforme.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "ressource",
+        "capacite"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 69,
+    "question": "Quelles couches composent l'architecture d'un hyperviseur de type 1 ?",
+    "reponse": "Du bas vers le haut : matériel → hyperviseur → systèmes invités → applications.",
+    "notions": [
+      [
+        "materiel > hyperviseur > invite"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 70,
+    "question": "Quelles couches composent l'architecture d'un hyperviseur de type 2 ?",
+    "reponse": "Du bas vers le haut : matériel → système hôte → hyperviseur → systèmes invités → applications.",
+    "notions": [
+      [
+        "materiel > hote > hyperviseur > invite"
+      ]
+    ],
+    "theme": "Hyperviseurs",
+    "prioritaire": false
+  },
+  {
+    "numero": 71,
+    "question": "Que signifie vCPU ?",
+    "reponse": "vCPU signifie processeur virtuel, ou virtual CPU.",
+    "notions": [
+      [
+        "processeur virtuel",
+        "virtual cpu"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 72,
+    "question": "Quelle est la différence entre un CPU et un vCPU ?",
+    "reponse": "Un CPU est physique ; un vCPU est un processeur présenté à la VM, ordonnancé sur le CPU physique.",
+    "notions": [
+      [
+        "physique"
+      ],
+      [
+        "virtuel",
+        "ordonnance"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 73,
+    "question": "Qu'est-ce que la mémoire vive virtuelle ?",
+    "reponse": "La mémoire vive virtuelle est la RAM présentée à la VM et prise en charge par l’hyperviseur.",
+    "notions": [
+      [
+        "ram",
+        "memoire"
+      ],
+      [
+        "vm",
+        "invite"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 74,
+    "question": "Qu'est-ce qu'un disque dur virtuel ?",
+    "reponse": "Un disque virtuel est un support de stockage logique, souvent représenté par un ou plusieurs fichiers.",
+    "notions": [
+      [
+        "stockage",
+        "disque"
+      ],
+      [
+        "fichier",
+        "logique"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 75,
+    "question": "Qu'est-ce qu'une carte réseau virtuelle ?",
+    "reponse": "Une carte réseau virtuelle est une interface logicielle reliant la VM à un réseau virtuel.",
+    "notions": [
+      [
+        "interface",
+        "carte"
+      ],
+      [
+        "reseau"
+      ],
+      [
+        "logiciel",
+        "virtuel"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 76,
+    "question": "Qu'est-ce qu'un périphérique virtuel ?",
+    "reponse": "Un périphérique virtuel est un équipement présenté par logiciel à la VM : disque, carte réseau, contrôleur, etc.",
+    "notions": [
+      [
+        "equipement",
+        "materiel",
+        "peripherique"
+      ],
+      [
+        "logiciel",
+        "virtuel"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 77,
+    "question": "Peut-on modifier la quantité de mémoire vive attribuée à une VM ?",
+    "reponse": "Oui, en modifiant la configuration ; le changement à chaud dépend de la plateforme et de l’invité.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "configuration",
+        "chaud",
+        "arret"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 78,
+    "question": "Peut-on attribuer plusieurs processeurs virtuels à une VM ?",
+    "reponse": "Oui, si l’hyperviseur et les ressources disponibles le permettent.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "ressource",
+        "hyperviseur"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 79,
+    "question": "Une machine virtuelle peut-elle posséder plusieurs cartes réseau ?",
+    "reponse": "Oui, une VM peut avoir plusieurs interfaces sur un ou plusieurs réseaux.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "interface",
+        "carte",
+        "reseau"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 80,
+    "question": "Une machine virtuelle peut-elle posséder plusieurs disques ?",
+    "reponse": "Oui, plusieurs disques virtuels peuvent être rattachés à une VM.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "disque"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 81,
+    "question": "Que se passe-t-il lorsque la mémoire physique disponible devient insuffisante ?",
+    "reponse": "La pression mémoire peut provoquer pagination, ralentissements ou échecs d’allocation selon la plateforme.",
+    "notions": [
+      [
+        "ralenti",
+        "pagination",
+        "swap",
+        "echec"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 82,
+    "question": "Pourquoi faut-il dimensionner correctement les ressources d'une VM ?",
+    "reponse": "Pour satisfaire la charge sans gaspiller les ressources ni créer de contention entre VM.",
+    "notions": [
+      [
+        "besoin",
+        "charge"
+      ],
+      [
+        "gaspill",
+        "contention",
+        "ressource"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 83,
+    "question": "Qu'est-ce que la surallocation de ressources ?",
+    "reponse": "La surallocation attribue davantage de ressources virtuelles que la capacité physique disponible simultanément.",
+    "notions": [
+      [
+        "plus",
+        "davantage",
+        "superieur"
+      ],
+      [
+        "physique"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 84,
+    "question": "Quel est le rôle d'une image ISO ?",
+    "reponse": "Une ISO est une image de disque optique, souvent utilisée comme support d’installation.",
+    "notions": [
+      [
+        "image"
+      ],
+      [
+        "optique",
+        "cd",
+        "dvd",
+        "installation"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 85,
+    "question": "Peut-on installer un système d'exploitation dans une VM à partir d'une image ISO ?",
+    "reponse": "Oui, on monte l’ISO dans le lecteur virtuel puis on démarre l’installation.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "iso",
+        "lecteur",
+        "monte"
+      ]
+    ],
+    "theme": "Ressources",
+    "prioritaire": false
+  },
+  {
+    "numero": 86,
+    "question": "À quoi sert VMware Workstation ?",
+    "reponse": "Workstation permet d’exécuter des VM sur un poste hôte, notamment pour les tests et la formation.",
+    "notions": [
+      [
+        "vm",
+        "machine virtuelle"
+      ],
+      [
+        "poste",
+        "test",
+        "formation"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 87,
+    "question": "À quoi servent les VMware Tools ?",
+    "reponse": "Les VMware Tools améliorent les pilotes, les performances et l’intégration entre l’hôte et l’invité.",
+    "notions": [
+      [
+        "pilote"
+      ],
+      [
+        "integration",
+        "performan"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 88,
+    "question": "Les VMware Tools s'installent-ils sur l'hôte ou dans le système invité ?",
+    "reponse": "Ils s’installent dans le système invité, pas dans le système hôte à leur place.",
+    "notions": [
+      [
+        "invite"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 89,
+    "question": "Quel est le rôle du fichier VMX ?",
+    "reponse": "Le fichier VMX décrit la configuration de la VM.",
+    "notions": [
+      [
+        "configuration"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 90,
+    "question": "Quel est le rôle du fichier VMDK ?",
+    "reponse": "Le VMDK représente le disque virtuel ; il peut inclure un descripteur et des fichiers de données.",
+    "notions": [
+      [
+        "disque"
+      ],
+      [
+        "virtuel"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 91,
+    "question": "Quelle extension correspond au disque virtuel VMware ?",
+    "reponse": "L’extension est .vmdk.",
+    "notions": [
+      [
+        "vmdk"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 92,
+    "question": "Quelle extension correspond à la configuration d'une VM VMware ?",
+    "reponse": "L’extension est .vmx.",
+    "notions": [
+      [
+        "vmx"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 93,
+    "question": "Quel est le rôle du fichier NVRAM ?",
+    "reponse": "Le fichier NVRAM conserve les paramètres du micrologiciel virtuel BIOS ou UEFI.",
+    "notions": [
+      [
+        "bios",
+        "uefi",
+        "micrologiciel",
+        "firmware"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 94,
+    "question": "Quel est le rôle du fichier VMSD ?",
+    "reponse": "Le fichier VMSD contient les métadonnées et l’organisation des snapshots.",
+    "notions": [
+      [
+        "snapshot"
+      ],
+      [
+        "metadonnee",
+        "organisation"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 95,
+    "question": "Quel est le rôle du fichier VMSN ?",
+    "reponse": "Le fichier VMSN contient un état de snapshot ; les détails de mémoire associés varient selon le produit et la version.",
+    "notions": [
+      [
+        "etat"
+      ],
+      [
+        "snapshot"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 96,
+    "question": "Quel est le rôle du fichier VMEM ?",
+    "reponse": "Le fichier VMEM stocke des données liées à la mémoire de la VM ; son usage exact dépend de la plateforme et de l’état.",
+    "notions": [
+      [
+        "memoire",
+        "ram"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 97,
+    "question": "Quel est le rôle des fichiers LOG ?",
+    "reponse": "Les fichiers LOG enregistrent les événements et les informations utiles au diagnostic.",
+    "notions": [
+      [
+        "evenement",
+        "journal",
+        "diagnostic"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 98,
+    "question": "Quelles informations contient généralement un fichier VMX ?",
+    "reponse": "CPU, RAM, contrôleurs, cartes réseau et chemins vers les disques virtuels, entre autres paramètres.",
+    "notions": [
+      [
+        "cpu",
+        "processeur"
+      ],
+      [
+        "ram",
+        "memoire"
+      ],
+      [
+        "disque",
+        "reseau"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 99,
+    "question": "Quel fichier contient les données du disque virtuel ?",
+    "reponse": "Les fichiers de données VMDK, éventuellement accompagnés d’un descripteur VMDK.",
+    "notions": [
+      [
+        "vmdk"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 100,
+    "question": "Un fichier ISO est-il un disque dur virtuel ?",
+    "reponse": "Non. Une ISO est une image de support optique, et non le disque dur virtuel de travail de la VM.",
+    "notions": [
+      [
+        "non"
+      ],
+      [
+        "optique",
+        "cd",
+        "dvd"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 101,
+    "question": "Qu'est-ce qu'un clone de machine virtuelle ?",
+    "reponse": "Un clone est une nouvelle VM copiée à partir d’une VM existante.",
+    "notions": [
+      [
+        "copie"
+      ],
+      [
+        "vm",
+        "machine virtuelle"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 102,
+    "question": "Quelle est la différence entre un clone complet et un clone lié ?",
+    "reponse": "Le clone complet copie les disques et est indépendant ; le clone lié dépend des disques de base et d’un point de référence.",
+    "notions": [
+      [
+        "complet"
+      ],
+      [
+        "independant"
+      ],
+      [
+        "lie"
+      ],
+      [
+        "depend"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 103,
+    "question": "Qu'est-ce qu'un modèle de machine virtuelle ?",
+    "reponse": "Un modèle est une VM de référence préparée pour créer de nouvelles VM cohérentes.",
+    "notions": [
+      [
+        "reference"
+      ],
+      [
+        "creer",
+        "deployer"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 104,
+    "question": "Quel est l'intérêt de créer un modèle de VM ?",
+    "reponse": "Il accélère les déploiements et standardise la configuration.",
+    "notions": [
+      [
+        "rapide",
+        "accelere"
+      ],
+      [
+        "standard",
+        "coherent"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 105,
+    "question": "Quelle est la différence entre suspendre et arrêter une VM ?",
+    "reponse": "Suspendre conserve l’état d’exécution pour reprise ; arrêter éteint le système et nécessite un nouveau démarrage.",
+    "notions": [
+      [
+        "suspend"
+      ],
+      [
+        "etat",
+        "reprise"
+      ],
+      [
+        "arreter",
+        "eteint",
+        "demarrage"
+      ]
+    ],
+    "theme": "Fichiers VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 106,
+    "question": "Qu'est-ce qu'un réseau virtuel ?",
+    "reponse": "Un réseau virtuel relie logiquement des interfaces virtuelles, avec ou sans accès au réseau physique.",
+    "notions": [
+      [
+        "reseau",
+        "relie"
+      ],
+      [
+        "logique",
+        "virtuel"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 107,
+    "question": "Quels sont les trois principaux modes réseau VMware Workstation ?",
+    "reponse": "Bridged, NAT et Host-only.",
+    "notions": [
+      [
+        "bridged",
+        "pont"
+      ],
+      [
+        "nat"
+      ],
+      [
+        "host only"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 108,
+    "question": "Qu'est-ce que le mode Bridged ?",
+    "reponse": "Bridged, ou pont, connecte la VM au réseau physique comme une machine de ce réseau.",
+    "notions": [
+      [
+        "reseau physique",
+        "lan"
+      ],
+      [
+        "pont",
+        "bridged",
+        "machine"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 109,
+    "question": "Qu'est-ce que le mode NAT ?",
+    "reponse": "NAT permet les communications sortantes via une traduction d’adresses utilisant l’hôte ; l’entrée nécessite généralement une redirection de ports.",
+    "notions": [
+      [
+        "traduction"
+      ],
+      [
+        "adresse"
+      ],
+      [
+        "hote"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 110,
+    "question": "Qu'est-ce que le mode Host-only ?",
+    "reponse": "Host-only relie l’hôte et les VM sur un réseau privé, sans accès externe direct par défaut.",
+    "notions": [
+      [
+        "hote"
+      ],
+      [
+        "vm"
+      ],
+      [
+        "prive",
+        "isole"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 111,
+    "question": "Que signifie NAT ?",
+    "reponse": "NAT signifie Network Address Translation, ou traduction d’adresses réseau.",
+    "notions": [
+      [
+        "network address translation",
+        "traduction d adresses",
+        "traduction des adresses"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 112,
+    "question": "Quel mode permet à une VM d'apparaître comme une machine à part entière sur le réseau physique ?",
+    "reponse": "Le mode Bridged, ou pont.",
+    "notions": [
+      [
+        "bridged",
+        "pont"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 113,
+    "question": "Quel mode permet à une VM d'accéder à Internet en utilisant la connexion de l'hôte via traduction d'adresses ?",
+    "reponse": "Le mode NAT.",
+    "notions": [
+      [
+        "nat"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 114,
+    "question": "Quel mode permet de créer un réseau privé entre l'hôte et les VM ?",
+    "reponse": "Le mode Host-only.",
+    "notions": [
+      [
+        "host only"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 115,
+    "question": "À quel mode correspond VMnet0 par défaut ?",
+    "reponse": "VMnet0 correspond par défaut au réseau Bridged.",
+    "notions": [
+      [
+        "bridged",
+        "pont"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 116,
+    "question": "À quel mode correspond VMnet1 par défaut ?",
+    "reponse": "VMnet1 correspond par défaut au réseau Host-only.",
+    "notions": [
+      [
+        "host only"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 117,
+    "question": "À quel mode correspond VMnet8 par défaut ?",
+    "reponse": "VMnet8 correspond par défaut au réseau NAT.",
+    "notions": [
+      [
+        "nat"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 118,
+    "question": "Une VM en mode Bridged peut-elle obtenir une adresse IP du serveur DHCP du réseau physique ?",
+    "reponse": "Oui, si le DHCP physique est accessible et autorise cette VM.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "dhcp",
+        "access",
+        "autorise"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 119,
+    "question": "Une VM en mode NAT peut-elle accéder à Internet ?",
+    "reponse": "Oui, si l’hôte et le service NAT disposent d’une connectivité correcte.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "hote",
+        "nat",
+        "connectivite"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 120,
+    "question": "Une VM en mode Host-only peut-elle accéder directement à Internet par défaut ?",
+    "reponse": "Non, pas directement par défaut ; un routage ajouté peut changer cela.",
+    "notions": [
+      [
+        "non"
+      ],
+      [
+        "defaut",
+        "direct"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 121,
+    "question": "Quel mode réseau choisir pour isoler un environnement de test du réseau physique ?",
+    "reponse": "Host-only convient à un laboratoire privé avec l’hôte. Vérifier aussi les autres interfaces et services partagés.",
+    "notions": [
+      [
+        "host only"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 122,
+    "question": "Quel mode choisir pour héberger un serveur accessible directement depuis le réseau local ?",
+    "reponse": "Bridged, sous réserve de la configuration IP et du pare-feu.",
+    "notions": [
+      [
+        "bridged",
+        "pont"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 123,
+    "question": "Quelle est la différence entre Bridged et NAT ?",
+    "reponse": "Bridged place la VM sur le LAN physique ; NAT utilise un réseau privé et une traduction pour sortir via l’hôte.",
+    "notions": [
+      [
+        "bridged",
+        "pont"
+      ],
+      [
+        "physique",
+        "lan"
+      ],
+      [
+        "nat"
+      ],
+      [
+        "traduction"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 124,
+    "question": "Quelle est la différence entre NAT et Host-only ?",
+    "reponse": "NAT fournit une sortie via traduction ; Host-only reste privé sans sortie externe par défaut.",
+    "notions": [
+      [
+        "nat"
+      ],
+      [
+        "traduction",
+        "sortie",
+        "internet"
+      ],
+      [
+        "host only"
+      ],
+      [
+        "prive",
+        "isole"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 125,
+    "question": "Quel est le rôle d'un commutateur virtuel ?",
+    "reponse": "Un commutateur virtuel relie des interfaces réseau virtuelles et transmet leurs trames.",
+    "notions": [
+      [
+        "relie",
+        "transmet",
+        "commute"
+      ],
+      [
+        "interface",
+        "trame",
+        "reseau"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 126,
+    "question": "Qu'est-ce qu'une adresse MAC virtuelle ?",
+    "reponse": "Une adresse MAC virtuelle est l’identifiant de couche 2 attribué à une interface réseau virtuelle.",
+    "notions": [
+      [
+        "identifiant",
+        "adresse"
+      ],
+      [
+        "interface",
+        "couche 2",
+        "reseau"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 127,
+    "question": "Deux VM peuvent-elles communiquer sur le même réseau virtuel ?",
+    "reponse": "Oui, si l’adressage, le réseau virtuel et les pare-feu le permettent.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "adressage",
+        "ip",
+        "pare feu",
+        "reseau"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 128,
+    "question": "Une VM peut-elle appartenir à plusieurs réseaux virtuels ?",
+    "reponse": "Oui, notamment avec plusieurs cartes réseau virtuelles.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "carte",
+        "interface"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 129,
+    "question": "Quel est le rôle du DHCP dans un réseau virtuel ?",
+    "reponse": "Le DHCP attribue automatiquement des paramètres IP : adresse, masque et éventuellement passerelle et DNS.",
+    "notions": [
+      [
+        "automatique"
+      ],
+      [
+        "ip",
+        "adresse"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 130,
+    "question": "Qu'est-ce qu'un VLAN ?",
+    "reponse": "Un VLAN est un réseau local virtuel qui segmente logiquement un réseau de niveau 2.",
+    "notions": [
+      [
+        "reseau local virtuel",
+        "virtual lan"
+      ],
+      [
+        "segmente",
+        "logique"
+      ]
+    ],
+    "theme": "Réseaux VMware",
+    "prioritaire": false
+  },
+  {
+    "numero": 131,
+    "question": "Qu'est-ce que le Thick Provisioning ?",
+    "reponse": "Thick préalloue la capacité physique du disque virtuel ; l’initialisation des blocs dépend de la variante.",
+    "notions": [
+      [
+        "prealloue",
+        "reserve"
+      ],
+      [
+        "physique",
+        "capacite"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 132,
+    "question": "Qu'est-ce que le Thin Provisioning ?",
+    "reponse": "Thin alloue la capacité physique au fur et à mesure des écritures, dans la limite de la taille virtuelle.",
+    "notions": [
+      [
+        "progressif",
+        "a la demande",
+        "fur et a mesure"
+      ],
+      [
+        "ecriture",
+        "utilisation"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 133,
+    "question": "Quel mode réserve immédiatement l'intégralité de l'espace disque demandé ?",
+    "reponse": "Le Thick Provisioning.",
+    "notions": [
+      [
+        "thick"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 134,
+    "question": "Quel mode alloue progressivement l'espace physique utilisé ?",
+    "reponse": "Le Thin Provisioning.",
+    "notions": [
+      [
+        "thin"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 135,
+    "question": "Quel est le principal avantage du Thin Provisioning ?",
+    "reponse": "Il économise la capacité physique initiale en allouant seulement les blocs nécessaires.",
+    "notions": [
+      [
+        "econom"
+      ],
+      [
+        "espace",
+        "capacite",
+        "stockage"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 136,
+    "question": "Quel est le principal inconvénient du Thin Provisioning ?",
+    "reponse": "Le stockage physique peut saturer si les disques grandissent au-delà de la capacité disponible.",
+    "notions": [
+      [
+        "satur",
+        "plein",
+        "epuis"
+      ],
+      [
+        "physique",
+        "stockage",
+        "espace"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 137,
+    "question": "Quel est le principal avantage du Thick Provisioning ?",
+    "reponse": "Il réserve la capacité à l’avance et rend sa consommation plus prévisible ; les performances dépendent de la variante.",
+    "notions": [
+      [
+        "reserve",
+        "prealloue"
+      ],
+      [
+        "previsible",
+        "capacite"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 138,
+    "question": "Quel est le principal inconvénient du Thick Provisioning ?",
+    "reponse": "Il mobilise immédiatement une capacité qui peut rester inutilisée.",
+    "notions": [
+      [
+        "espace",
+        "capacite"
+      ],
+      [
+        "inutilis",
+        "reserve",
+        "immediat"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 139,
+    "question": "Un disque Thick de 100 Go réserve généralement combien d'espace ?",
+    "reponse": "Environ 100 Go de capacité, hors métadonnées et différences d’unités.",
+    "notions": [
+      [
+        "100"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 140,
+    "question": "Un disque Thin de 100 Go occupe-t-il nécessairement 100 Go dès sa création ?",
+    "reponse": "Non. Il occupe initialement moins, puis grandit selon les écritures et les métadonnées.",
+    "notions": [
+      [
+        "non"
+      ],
+      [
+        "grandit",
+        "progressif",
+        "ecriture",
+        "moins"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 141,
+    "question": "Que se passe-t-il si le stockage physique est saturé ?",
+    "reponse": "Les écritures peuvent échouer et les VM peuvent se bloquer ou s’interrompre ; il faut libérer ou ajouter de la capacité.",
+    "notions": [
+      [
+        "echec",
+        "bloqu",
+        "interromp"
+      ],
+      [
+        "ecriture",
+        "vm"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 142,
+    "question": "Qu'est-ce qu'un Datastore ?",
+    "reponse": "Un datastore est un espace logique où sont stockés les fichiers de VM, sur un support local ou partagé.",
+    "notions": [
+      [
+        "stockage",
+        "espace"
+      ],
+      [
+        "vm",
+        "fichier"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 143,
+    "question": "Qu'est-ce qu'un stockage local ?",
+    "reponse": "Le stockage local est directement rattaché à un hôte et n’est pas nécessairement accessible aux autres.",
+    "notions": [
+      [
+        "rattache",
+        "direct"
+      ],
+      [
+        "hote"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 144,
+    "question": "Qu'est-ce qu'un stockage partagé ?",
+    "reponse": "Le stockage partagé est accessible à plusieurs hôtes autorisés.",
+    "notions": [
+      [
+        "plusieurs"
+      ],
+      [
+        "hote"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 145,
+    "question": "Quelle est la différence entre stockage local et partagé ?",
+    "reponse": "Le local est lié à un hôte ; le partagé est accessible à plusieurs hôtes.",
+    "notions": [
+      [
+        "local"
+      ],
+      [
+        "hote"
+      ],
+      [
+        "partage"
+      ],
+      [
+        "plusieurs"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 146,
+    "question": "Que signifie NAS ?",
+    "reponse": "NAS signifie Network Attached Storage.",
+    "notions": [
+      [
+        "network attached storage",
+        "stockage en reseau"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 147,
+    "question": "Que signifie SAN ?",
+    "reponse": "SAN signifie Storage Area Network.",
+    "notions": [
+      [
+        "storage area network",
+        "reseau de stockage"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 148,
+    "question": "Quelle est la différence entre NAS et SAN ?",
+    "reponse": "Le NAS fournit généralement des fichiers ; le SAN présente des volumes de blocs.",
+    "notions": [
+      [
+        "nas"
+      ],
+      [
+        "fichier"
+      ],
+      [
+        "san"
+      ],
+      [
+        "bloc"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 149,
+    "question": "Qu'est-ce que le protocole iSCSI ?",
+    "reponse": "iSCSI transporte des commandes SCSI sur un réseau IP pour accéder à du stockage en blocs.",
+    "notions": [
+      [
+        "scsi"
+      ],
+      [
+        "ip"
+      ],
+      [
+        "bloc",
+        "stockage"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 150,
+    "question": "Qu'est-ce que le protocole NFS ?",
+    "reponse": "NFS signifie Network File System : un protocole de partage de fichiers sur le réseau.",
+    "notions": [
+      [
+        "network file system",
+        "partage de fichiers"
+      ],
+      [
+        "reseau"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 151,
+    "question": "Que signifie RAID ?",
+    "reponse": "RAID signifie Redundant Array of Independent Disks, historiquement Inexpensive Disks.",
+    "notions": [
+      [
+        "redundant array of independent disks",
+        "redundant array of inexpensive disks"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 152,
+    "question": "Quel est l'objectif du RAID 0 ?",
+    "reponse": "RAID 0 répartit les données en bandes pour la capacité et les performances, sans redondance.",
+    "notions": [
+      [
+        "bande",
+        "strip"
+      ],
+      [
+        "sans redondance",
+        "aucune redondance"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 153,
+    "question": "Quel est l'objectif du RAID 1 ?",
+    "reponse": "RAID 1 duplique les données en miroir pour tolérer la panne d’un disque par paire.",
+    "notions": [
+      [
+        "miroir",
+        "duplication"
+      ],
+      [
+        "panne",
+        "tolerance"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 154,
+    "question": "Quelle est la différence entre RAID 5 et RAID 6 ?",
+    "reponse": "RAID 5 utilise une parité et tolère une panne de disque ; RAID 6 utilise deux parités et tolère deux pannes.",
+    "notions": [
+      [
+        "raid 5"
+      ],
+      [
+        "une",
+        "1"
+      ],
+      [
+        "raid 6"
+      ],
+      [
+        "deux",
+        "2"
+      ],
+      [
+        "parite"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 155,
+    "question": "Le RAID constitue-t-il une sauvegarde ?",
+    "reponse": "Non. Le RAID apporte selon le niveau une tolérance aux pannes, sans protéger contre toutes les suppressions, corruptions ou pertes du site.",
+    "notions": [
+      [
+        "non"
+      ],
+      [
+        "suppression",
+        "corruption",
+        "sauvegarde",
+        "perte"
+      ]
+    ],
+    "theme": "Stockage",
+    "prioritaire": false
+  },
+  {
+    "numero": 156,
+    "question": "Qu'est-ce qu'un snapshot ?",
+    "reponse": "Un snapshot est un point de retour à un état donné, dépendant des disques de base ; la mémoire peut être incluse.",
+    "notions": [
+      [
+        "point de retour",
+        "instantane",
+        "etat"
+      ],
+      [
+        "depend",
+        "disque de base"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 157,
+    "question": "À quoi sert un snapshot ?",
+    "reponse": "Il permet de revenir rapidement à un état antérieur lors d’une opération temporaire.",
+    "notions": [
+      [
+        "revenir",
+        "retour",
+        "restaur"
+      ],
+      [
+        "etat",
+        "anterieur"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 158,
+    "question": "À quel moment est-il intéressant de réaliser un snapshot ?",
+    "reponse": "Juste avant une modification risquée, pour un retour temporaire, avec une sauvegarde adaptée.",
+    "notions": [
+      [
+        "avant"
+      ],
+      [
+        "modification",
+        "mise a jour"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 159,
+    "question": "Peut-on réaliser un snapshot avant une mise à jour ?",
+    "reponse": "Oui, c’est un usage courant, en complément d’une sauvegarde indépendante et pour une courte durée.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "sauvegarde",
+        "courte",
+        "temporaire"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 160,
+    "question": "Un snapshot constitue-t-il une sauvegarde indépendante ?",
+    "reponse": "Non. Il dépend des disques de base et ne remplace pas une copie indépendante.",
+    "notions": [
+      [
+        "non"
+      ],
+      [
+        "depend",
+        "disque de base"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 161,
+    "question": "Quelle est la différence entre un snapshot et une sauvegarde ?",
+    "reponse": "Le snapshot dépend de la VM d’origine ; une sauvegarde adaptée est une copie récupérable indépendamment de ce stockage.",
+    "notions": [
+      [
+        "snapshot"
+      ],
+      [
+        "depend"
+      ],
+      [
+        "sauvegarde"
+      ],
+      [
+        "independant",
+        "copie"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 162,
+    "question": "Quelle est la différence entre un snapshot et un clone ?",
+    "reponse": "Un snapshot conserve un point de retour de la même VM ; un clone crée une autre VM, complète ou liée.",
+    "notions": [
+      [
+        "snapshot"
+      ],
+      [
+        "retour",
+        "etat"
+      ],
+      [
+        "clone"
+      ],
+      [
+        "copie",
+        "autre",
+        "nouvelle"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 163,
+    "question": "Que se passe-t-il lorsqu'on restaure un snapshot ?",
+    "reponse": "La VM revient à l’état capturé ; les données et éventuellement la mémoire retrouvent cet état.",
+    "notions": [
+      [
+        "revient",
+        "retour",
+        "restaur"
+      ],
+      [
+        "etat"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 164,
+    "question": "Les modifications réalisées après un snapshot sont-elles conservées automatiquement après sa restauration ?",
+    "reponse": "Non. Les modifications postérieures disparaissent de l’état restauré ; les conserver exige une action distincte.",
+    "notions": [
+      [
+        "non"
+      ],
+      [
+        "perdu",
+        "dispar",
+        "effac"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 165,
+    "question": "Un snapshot peut-il enregistrer l'état de la mémoire vive ?",
+    "reponse": "Oui, si l’option mémoire est disponible et sélectionnée lors de la capture.",
+    "notions": [
+      [
+        "oui"
+      ],
+      [
+        "option",
+        "memoire"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 166,
+    "question": "Pourquoi faut-il éviter de conserver trop longtemps des snapshots ?",
+    "reponse": "Les deltas grossissent, consomment de l’espace et peuvent compliquer les entrées-sorties et la consolidation.",
+    "notions": [
+      [
+        "delta",
+        "gross"
+      ],
+      [
+        "espace"
+      ],
+      [
+        "performan",
+        "consolidation",
+        "entree"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 167,
+    "question": "Pourquoi les snapshots peuvent-ils occuper beaucoup d'espace disque ?",
+    "reponse": "Les écritures après capture sont enregistrées dans des fichiers de différences qui peuvent grossir.",
+    "notions": [
+      [
+        "ecriture",
+        "modification"
+      ],
+      [
+        "delta",
+        "difference"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 168,
+    "question": "Pourquoi les snapshots peuvent-ils dégrader les performances ?",
+    "reponse": "Une chaîne de disques différentiels ajoute du travail aux lectures, écritures et opérations de consolidation.",
+    "notions": [
+      [
+        "chaine",
+        "differentiel",
+        "delta"
+      ],
+      [
+        "lecture",
+        "ecriture",
+        "travail"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 169,
+    "question": "Que signifie la consolidation des snapshots ?",
+    "reponse": "La consolidation fusionne les données différentielles dans les disques parents afin de supprimer une chaîne devenue inutile, sans revenir à l’ancien état.",
+    "notions": [
+      [
+        "fusion"
+      ],
+      [
+        "delta",
+        "differentiel",
+        "parent"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 170,
+    "question": "Peut-on supprimer manuellement les fichiers d'un snapshot depuis l'explorateur de fichiers ?",
+    "reponse": "Non. Utiliser le gestionnaire de snapshots ; supprimer des fichiers à la main peut casser la chaîne de disques.",
+    "notions": [
+      [
+        "non"
+      ],
+      [
+        "gestionnaire",
+        "hyperviseur"
+      ],
+      [
+        "chaine",
+        "corromp",
+        "perte"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 171,
+    "question": "Pourquoi faut-il surveiller l'espace disque avant de créer un snapshot ?",
+    "reponse": "Les fichiers différentiels et les opérations de consolidation demandent de l’espace disponible.",
+    "notions": [
+      [
+        "espace"
+      ],
+      [
+        "differentiel",
+        "delta",
+        "consolidation"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 172,
+    "question": "Un snapshot protège-t-il contre la destruction du stockage physique ?",
+    "reponse": "Non. Il dépend du même stockage et peut être perdu avec celui-ci.",
+    "notions": [
+      [
+        "non"
+      ],
+      [
+        "stockage",
+        "depend",
+        "perdu"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 173,
+    "question": "Pourquoi faut-il réaliser des sauvegardes indépendantes ?",
+    "reponse": "Pour récupérer les données même si les fichiers d’origine ou leur stockage sont perdus ou corrompus.",
+    "notions": [
+      [
+        "recuper",
+        "restaur"
+      ],
+      [
+        "perte",
+        "perdu",
+        "corromp",
+        "independant"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 174,
+    "question": "Qu'est-ce qu'une restauration de machine virtuelle ?",
+    "reponse": "Une restauration remet une VM ou ses données en état à partir d’une sauvegarde ou d’un point de retour disponible.",
+    "notions": [
+      [
+        "remet",
+        "recuper",
+        "restaur"
+      ],
+      [
+        "sauvegarde",
+        "point de retour"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 175,
+    "question": "Quelles précautions faut-il prendre avant une modification importante d'une VM ?",
+    "reponse": "Vérifier une sauvegarde récupérable, prévoir un retour arrière et contrôler la capacité ; un snapshot temporaire peut compléter ces précautions.",
+    "notions": [
+      [
+        "sauvegarde"
+      ],
+      [
+        "retour",
+        "snapshot"
+      ],
+      [
+        "capacite",
+        "espace"
+      ]
+    ],
+    "theme": "Snapshots et sauvegardes",
+    "prioritaire": false
+  },
+  {
+    "numero": 176,
+    "question": "Qu'est-ce que Microsoft Hyper-V ?",
+    "reponse": "Hyper-V est la plateforme de virtualisation Microsoft fondée sur un hyperviseur de type 1.",
+    "notions": [
+      [
+        "microsoft"
+      ],
+      [
+        "type 1"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 177,
+    "question": "À quoi sert le gestionnaire Hyper-V ?",
+    "reponse": "Le gestionnaire Hyper-V permet de créer, configurer et administrer des VM et leurs ressources.",
+    "notions": [
+      [
+        "creer",
+        "configur",
+        "administr"
+      ],
+      [
+        "vm"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 178,
+    "question": "Quelle extension historique utilise Hyper-V pour ses disques virtuels ?",
+    "reponse": "L’extension historique est .vhd.",
+    "notions": [
+      [
+        "vhd"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 179,
+    "question": "Quelle extension de disque virtuel plus récente utilise Hyper-V ?",
+    "reponse": "Le format plus récent est .vhdx.",
+    "notions": [
+      [
+        "vhdx"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 180,
+    "question": "Comment appelle-t-on les snapshots dans Hyper-V ?",
+    "reponse": "On les appelle points de contrôle, ou checkpoints.",
+    "notions": [
+      [
+        "point de controle",
+        "checkpoint"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 181,
+    "question": "Quels sont les trois types de commutateurs virtuels Hyper-V ?",
+    "reponse": "Externe, interne et privé.",
+    "notions": [
+      [
+        "externe"
+      ],
+      [
+        "interne"
+      ],
+      [
+        "prive"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 182,
+    "question": "Qu'est-ce qu'un commutateur virtuel externe ?",
+    "reponse": "Il relie les VM au réseau physique via une carte de l’hôte ; le partage avec l’OS de gestion est configurable.",
+    "notions": [
+      [
+        "reseau physique"
+      ],
+      [
+        "vm"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 183,
+    "question": "Qu'est-ce qu'un commutateur virtuel interne ?",
+    "reponse": "Il relie les VM entre elles et à l’hôte, sans liaison physique externe par lui-même.",
+    "notions": [
+      [
+        "vm"
+      ],
+      [
+        "hote"
+      ],
+      [
+        "sans",
+        "externe"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 184,
+    "question": "Qu'est-ce qu'un commutateur virtuel privé ?",
+    "reponse": "Il relie uniquement les VM d’un même hôte, sans l’hôte de gestion ni le réseau physique.",
+    "notions": [
+      [
+        "vm"
+      ],
+      [
+        "sans hote",
+        "uniquement",
+        "entre elles"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 185,
+    "question": "Quelle est la différence entre un commutateur interne et privé ?",
+    "reponse": "Interne permet la communication avec l’hôte ; privé ne la permet pas et reste entre VM.",
+    "notions": [
+      [
+        "interne"
+      ],
+      [
+        "hote"
+      ],
+      [
+        "prive"
+      ],
+      [
+        "entre vm",
+        "sans hote",
+        "ne permet pas"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 186,
+    "question": "Qu'est-ce que la haute disponibilité ?",
+    "reponse": "La haute disponibilité vise à réduire les interruptions de service par redondance et reprise après défaillance.",
+    "notions": [
+      [
+        "reduire",
+        "limiter"
+      ],
+      [
+        "interruption",
+        "indisponibilite"
+      ],
+      [
+        "redondance",
+        "reprise"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 187,
+    "question": "Que signifie HA ?",
+    "reponse": "HA signifie High Availability, ou haute disponibilité.",
+    "notions": [
+      [
+        "high availability",
+        "haute disponibilite"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 188,
+    "question": "Qu'est-ce qu'un cluster de serveurs ?",
+    "reponse": "Un cluster est un groupe de serveurs coordonnés pour fournir des services et éventuellement tolérer des pannes.",
+    "notions": [
+      [
+        "groupe",
+        "ensemble"
+      ],
+      [
+        "serveur"
+      ],
+      [
+        "coordonne",
+        "service"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 189,
+    "question": "Quel est l'intérêt d'un cluster de virtualisation ?",
+    "reponse": "Il facilite la reprise des VM après une panne et leur déplacement entre hôtes selon la configuration.",
+    "notions": [
+      [
+        "reprise",
+        "redemarr"
+      ],
+      [
+        "panne"
+      ],
+      [
+        "deplacement",
+        "migration"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 190,
+    "question": "Qu'est-ce que la migration à chaud ?",
+    "reponse": "La migration à chaud déplace une VM en cours d’exécution vers un autre hôte compatible avec une interruption minimale ; elle exige une infrastructure adaptée.",
+    "notions": [
+      [
+        "deplace",
+        "migration"
+      ],
+      [
+        "execution",
+        "fonctionnement"
+      ],
+      [
+        "autre hote",
+        "autre serveur"
+      ]
+    ],
+    "theme": "Hyper-V et disponibilité",
+    "prioritaire": false
+  },
+  {
+    "numero": 191,
+    "question": "Tu souhaites tester Linux sur ton ordinateur Windows sans supprimer Windows. Quelle solution utilises-tu ?",
+    "reponse": "Créer une VM Linux dans un hyperviseur adapté sur Windows, puis installer Linux dans cette VM.",
+    "notions": [
+      [
+        "vm",
+        "machine virtuelle"
+      ],
+      [
+        "linux"
+      ]
+    ],
+    "theme": "Mises en situation",
+    "prioritaire": false
+  },
+  {
+    "numero": 192,
+    "question": "Une entreprise souhaite remplacer dix serveurs physiques par deux serveurs physiques. Quel principe utilise-t-elle ?",
+    "reponse": "La consolidation de serveurs grâce à la virtualisation.",
+    "notions": [
+      [
+        "consolidation"
+      ]
+    ],
+    "theme": "Mises en situation",
+    "prioritaire": false
+  },
+  {
+    "numero": 193,
+    "question": "Tu souhaites installer une mise à jour risquée sur une VM. Quelle précaution immédiate peux-tu prendre ?",
+    "reponse": "Prendre un snapshot temporaire et vérifier une sauvegarde avant la mise à jour.",
+    "notions": [
+      [
+        "snapshot"
+      ],
+      [
+        "sauvegarde"
+      ]
+    ],
+    "theme": "Mises en situation",
+    "prioritaire": false
+  },
+  {
+    "numero": 194,
+    "question": "Tu souhaites créer un laboratoire informatique sans perturber le réseau physique. Quel mode réseau VMware choisis-tu ?",
+    "reponse": "Le mode Host-only, en vérifiant les autres interfaces pour préserver l’isolation.",
+    "notions": [
+      [
+        "host only"
+      ]
+    ],
+    "theme": "Mises en situation",
+    "prioritaire": false
+  },
+  {
+    "numero": 195,
+    "question": "Tu souhaites rendre une VM directement accessible sur ton réseau local. Quel mode réseau choisis-tu ?",
+    "reponse": "Le mode Bridged, ou pont, avec un adressage et un pare-feu adaptés.",
+    "notions": [
+      [
+        "bridged",
+        "pont"
+      ]
+    ],
+    "theme": "Mises en situation",
+    "prioritaire": false
+  },
+  {
+    "numero": 196,
+    "question": "Tu disposes de peu d'espace disque. Quel type de provisionnement permet d'éviter de réserver immédiatement toute la capacité virtuelle ?",
+    "reponse": "Le Thin Provisioning, en surveillant l’espace physique réellement disponible.",
+    "notions": [
+      [
+        "thin"
+      ]
+    ],
+    "theme": "Mises en situation",
+    "prioritaire": false
+  },
+  {
+    "numero": 197,
+    "question": "Tu souhaites conserver une copie indépendante d'une machine virtuelle. Utilises-tu un snapshot ou une sauvegarde ?",
+    "reponse": "Une sauvegarde indépendante ; un snapshot dépend de son disque de base.",
+    "notions": [
+      [
+        "sauvegarde"
+      ]
+    ],
+    "theme": "Mises en situation",
+    "prioritaire": false
+  },
+  {
+    "numero": 198,
+    "question": "Un serveur physique héberge dix VM et tombe en panne. Quel risque cela représente-t-il pour les VM ?",
+    "reponse": "Les dix VM peuvent devenir indisponibles simultanément ; un cluster HA peut les redémarrer ailleurs après un délai.",
+    "notions": [
+      [
+        "dix",
+        "toutes",
+        "10"
+      ],
+      [
+        "indisponib",
+        "arret",
+        "interromp"
+      ]
+    ],
+    "theme": "Mises en situation",
+    "prioritaire": false
+  },
+  {
+    "numero": 199,
+    "question": "Tu souhaites transférer une VM en fonctionnement vers un autre serveur compatible. Quelle fonctionnalité utilises-tu ?",
+    "reponse": "La migration à chaud, par exemple vMotion ou Live Migration, sous réserve de compatibilité.",
+    "notions": [
+      [
+        "migration a chaud",
+        "vmotion",
+        "live migration"
+      ]
+    ],
+    "theme": "Mises en situation",
+    "prioritaire": false
+  },
+  {
+    "numero": 200,
+    "question": "Tu dois retrouver le fichier contenant la configuration d'une machine virtuelle VMware. Quelle extension recherches-tu ?",
+    "reponse": "L’extension de configuration VMware est .vmx.",
+    "notions": [
+      [
+        "vmx"
+      ]
+    ],
+    "theme": "Mises en situation",
+    "prioritaire": false
+  }
+];
+const cleSauvegarde='revision-virtualisation-ouverte-v1';
+const cleApparence='revision-virtualisation-apparence';
+const element=identifiant=>document.getElementById(identifiant);
+const themes=[...new Set(banque.map(question=>question.theme))];
+let progression={},sessionCourante=null,minuterieMessage,derniereSauvegarde=null;
+// Aucun texte saisi ou importé n’est interprété comme du HTML.
+function creer(balise,texte,classe){const noeud=document.createElement(balise);if(texte!==undefined)noeud.textContent=texte;if(classe)noeud.className=classe;return noeud;}
+function notifier(texte){element('message').textContent=texte;element('message').hidden=false;clearTimeout(minuterieMessage);minuterieMessage=setTimeout(()=>element('message').hidden=true,5500);}
+function normaliser(texte){return String(texte).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/hyper[\s-]*v\b/g,'hyper v').replace(/type\s*([12])/g,'type $1').replace(/[^a-z0-9]+/g,' ').replace(/systeme d exploitation/g,'systeme').replace(/progressi[a-z]*/g,'progressif').trim();}
+function motsCorrespondent(mot,attendu){return mot===attendu||(attendu.length>=4&&mot.startsWith(attendu)&&!['vmdk','vmx','vhd','vhdx'].includes(attendu));}
+function contient(texte,expression){const mots=normaliser(texte).split(' '),attendus=normaliser(expression).split(' ');return mots.some((_,indice)=>attendus.every((mot,decalage)=>mots[indice+decalage]!==undefined&&motsCorrespondent(mots[indice+decalage],mot)));}
+function couchesDansOrdre(texte,expression){
+  let extrait=normaliser(texte),ordre=expression,exigeType='';
+  if(expression.includes(':')){[exigeType,ordre]=expression.split(':');const debut=extrait.indexOf(normaliser(exigeType));if(debut<0)return false;extrait=extrait.slice(debut+normaliser(exigeType).length);const suivant=extrait.search(/type [12]/);if(suivant>=0)extrait=extrait.slice(0,suivant);}
+  const variantes={materiel:['materiel','physique'],hote:['hote'],hyperviseur:['hyperviseur'],invite:['invite','vm','systemes virtuels']};
+  let position=0;for(const couche of ordre.split('>').map(mot=>mot.trim())){let meilleur=-1;for(const variante of variantes[couche]||[couche]){const cherche=new RegExp('\\b'+variante+'[a-z]*\\b','g');cherche.lastIndex=position;const trouve=cherche.exec(extrait);if(trouve&&(meilleur<0||trouve.index<meilleur))meilleur=trouve.index+trouve[0].length;}if(meilleur<0)return false;position=meilleur;}return true;
+}
+function analyser(question,texte){const detections=question.notions.map(groupe=>groupe.some(variante=>variante.includes('>')?couchesDansOrdre(texte,variante):contient(texte,variante)));return {detections,correcte:texte.trim().length>0&&detections.every(Boolean)};}
+function etatVide(){return {tentatives:0,bonnes:0,serie:0,aRevoir:false,derniere:0};}
+function etat(numero){return progression[numero]||etatVide();}
+function acquise(donnee){return donnee.serie>=2;}
+function validerDonnees(donnees){
+  if(!donnees||donnees.application!=='virtualisation-ouverte'||donnees.version!==1||!donnees.progression||typeof donnees.progression!=='object'||Array.isArray(donnees.progression))throw Error('Format de sauvegarde incompatible.');
+  const resultat={};for(const [identifiant,valeur] of Object.entries(donnees.progression)){
+    if(!/^([1-9]\d?|1\d\d|200)$/.test(identifiant)||!valeur||typeof valeur!=='object')throw Error('Numéro de question invalide.');
+    const {tentatives,bonnes,serie,aRevoir,derniere}=valeur;
+    if(!Number.isSafeInteger(tentatives)||tentatives<0||tentatives>10000000||!Number.isSafeInteger(bonnes)||bonnes<0||bonnes>tentatives||!Number.isInteger(serie)||serie<0||serie>2||serie>bonnes||typeof aRevoir!=='boolean'||(serie===2&&aRevoir)||!Number.isFinite(derniere)||derniere<0||derniere>8640000000000000)throw Error('Compteurs de progression incohérents.');
+    resultat[identifiant]={tentatives,bonnes,serie,aRevoir,derniere};
+  }return resultat;
+}
+function sauvegarde(){return {application:'virtualisation-ouverte',version:1,date:new Date().toISOString(),progression};}
+function enregistrer(){try{localStorage.setItem(cleSauvegarde,JSON.stringify(sauvegarde()));derniereSauvegarde=new Date();element('stockage-indisponible').hidden=true;}catch{element('stockage-indisponible').hidden=false;}}
+function charger(){try{const texte=localStorage.getItem(cleSauvegarde);if(texte){const donnees=JSON.parse(texte);progression=validerDonnees(donnees);derniereSauvegarde=donnees.date&&Number.isFinite(Date.parse(donnees.date))?new Date(donnees.date):null;}}catch{element('stockage-indisponible').hidden=false;notifier('Sauvegarde illisible ou stockage indisponible. Aucune donnée existante n’a été effacée.');}}
+function melanger(tableau){const resultat=[...tableau];for(let indice=resultat.length-1;indice>0;indice--){const autre=Math.floor(Math.random()*(indice+1));[resultat[indice],resultat[autre]]=[resultat[autre],resultat[indice]];}return resultat;}
+function filtrer(){const choix=element('selection').value,theme=element('theme').value,recherche=normaliser(element('recherche').value);return banque.filter(question=>{const donnee=etat(question.numero);return (!theme||question.theme===theme)&&(!recherche||normaliser(question.question+' '+question.theme).includes(recherche))&&(choix==='toutes'||choix==='erreurs'&&donnee.aRevoir||choix==='prioritaires'&&question.prioritaire||choix==='non-acquises'&&!acquise(donnee));});}
+function mettreEffectif(){const nombre=filtrer().length;element('effectif').textContent=nombre?`${nombre} question${nombre>1?'s':''} disponible${nombre>1?'s':''} · session de ${Math.min(20,nombre)}. ${nombre<20?'Le filtre ne contient pas 20 questions : aucune ne sera répétée.':''}`:'Aucune question avec ces filtres. Change le thème, la recherche ou la sélection.';element('commencer').disabled=!nombre;}
+function afficherAccueil(){element('accueil').hidden=false;element('session').hidden=true;element('bilan').hidden=true;element('informations').hidden=false;const donnees=banque.map(question=>etat(question.numero)),total=donnees.reduce((s,d)=>s+d.tentatives,0),bonnes=donnees.reduce((s,d)=>s+d.bonnes,0);element('chiffres').replaceChildren();for(const [valeur,libelle] of [[donnees.filter(acquise).length+'/200','questions acquises'],[donnees.filter(d=>d.aRevoir).length,'erreurs à retravailler'],[total,'réponses enregistrées'],[total?Math.round(100*bonnes/total)+' %':'—','réussite globale']]){const bloc=creer('div',undefined,'chiffre');bloc.append(creer('strong',valeur),creer('span',libelle,'petit'));element('chiffres').append(bloc);}element('statistiques').replaceChildren();for(const theme of themes){const liste=banque.filter(q=>q.theme===theme),etats=liste.map(q=>etat(q.numero)),reponses=etats.reduce((s,d)=>s+d.tentatives,0),justes=etats.reduce((s,d)=>s+d.bonnes,0);const ligne=creer('tr');for(const texte of [theme,`${etats.filter(acquise).length} / ${liste.length}`,reponses,reponses?Math.round(100*justes/reponses)+' %':'—'])ligne.append(creer('td',texte));element('statistiques').append(ligne);}element('derniere-sauvegarde').textContent=derniereSauvegarde?'Dernière sauvegarde : '+derniereSauvegarde.toLocaleString('fr-FR')+'.':'Aucune progression enregistrée pour le moment.';mettreEffectif();}
+function preparerQuestions(liste){const melange=melanger(liste);return melange.sort((a,b)=>Number(etat(b.numero).aRevoir)-Number(etat(a.numero).aRevoir)).slice(0,20);}
+function commencer(liste){const questions=preparerQuestions(liste||filtrer());if(!questions.length){notifier('Aucune question disponible.');return;}sessionCourante={questions,indice:0,mode:document.querySelector('input[name=correction]:checked').value,reponses:[],bases:Object.fromEntries(questions.map(q=>[q.numero,{...etat(q.numero)}]))};element('accueil').hidden=true;element('bilan').hidden=true;element('session').hidden=false;element('informations').hidden=true;afficherQuestion();window.scrollTo(0,0);}
+function afficherQuestion(){const session=sessionCourante,question=session.questions[session.indice];element('position').textContent=`${session.mode==='examen'?'Examen':'Apprentissage'} · Question ${session.indice+1} / ${session.questions.length} · n° ${question.numero}`;element('avancement').max=session.questions.length;element('avancement').value=session.indice;element('theme-question').textContent=question.theme;element('priorite').hidden=!question.prioritaire;element('enonce').textContent=question.question;element('reponse').value='';element('reponse').readOnly=false;element('retour').replaceChildren();element('valider').hidden=false;element('suivant').hidden=true;element('valider').textContent=session.mode==='examen'?(session.indice===session.questions.length-1?'Terminer et corriger':'Enregistrer et continuer →'):'Vérifier ma réponse';element('memo-session').textContent=session.mode==='examen'?'Les réponses et la progression seront enregistrées à la correction finale. Fermer cette page abandonne cet examen.':'Chaque réponse vérifiée est enregistrée immédiatement. Un verdict rectifié remplace le verdict de cette tentative.';element('enonce').focus();}
+// Chaque verdict repart de l’état antérieur : une rectification ne double aucun compteur.
+function appliquerVerdict(indice){const session=sessionCourante,question=session.questions[indice],reponse=session.reponses[indice],base=session.bases[question.numero];const serie=reponse.correcte?Math.min(2,base.serie+1):0;progression[question.numero]={tentatives:base.tentatives+1,bonnes:base.bonnes+Number(reponse.correcte),serie,aRevoir:!reponse.correcte||(base.aRevoir&&serie<2),derniere:reponse.date};enregistrer();}
+function rectifier(indice,correcte){sessionCourante.reponses[indice].correcte=correcte;sessionCourante.reponses[indice].rectifie=true;appliquerVerdict(indice);if(element('bilan').hidden){element('retour').replaceChildren(construireCorrection(indice));}else afficherBilan();}
+function construireCorrection(indice){const question=sessionCourante.questions[indice],reponse=sessionCourante.reponses[indice],bloc=creer('section',undefined,'correction'+(reponse.correcte?'':' rate'));bloc.append(creer('h3',reponse.correcte?'Réponse validée':'Réponse à retravailler'));bloc.append(creer('p',reponse.rectifie?'Verdict rectifié par toi.':`Détection indicative : ${reponse.detections.filter(Boolean).length} / ${question.notions.length} notions repérées.`,'petit'));bloc.append(creer('p',question.reponse));const mots=creer('div',undefined,'mots');question.notions.forEach((groupe,numero)=>mots.append(creer('span',(reponse.detections[numero]?'✓ ':'○ ')+groupe[0],'mot '+(reponse.detections[numero]?'present':'absent'))));bloc.append(creer('p','Mots-clés / idées attendues','petit'),mots);if([4,69,70].includes(question.numero)){const schema=question.numero===69?'Matériel\n  ↑ Hyperviseur\n    ↑ Systèmes invités\n      ↑ Applications':question.numero===70?'Matériel\n  ↑ Système hôte\n    ↑ Hyperviseur\n      ↑ Systèmes invités\n        ↑ Applications':'TYPE 1 : Matériel → Hyperviseur → Invités → Applications\nTYPE 2 : Matériel → OS hôte → Hyperviseur → Invités → Applications';bloc.append(creer('pre',schema,'schema'));}bloc.append(creer('p',acquise(etat(question.numero))?'Acquise · deux réussites consécutives.':`Série actuelle : ${etat(question.numero).serie} / 2. ${etat(question.numero).aRevoir?'Prioritaire dans les prochaines sessions.':''}`,'petit'));const aide=creer('details');aide.append(creer('summary','Le verdict ne correspond pas à ma réponse'));aide.append(creer('p','Compare les idées, les relations et les éventuelles négations à la réponse de référence. Le repérage des mots ne prouve pas qu’une explication est juste.','petit'));const boutons=creer('div',undefined,'ligne');for(const [valeur,libelle] of [[true,'Ma réponse est correcte'],[false,'Ma réponse est incorrecte']]){const bouton=creer('button',libelle);bouton.disabled=reponse.correcte===valeur;bouton.addEventListener('click',()=>rectifier(indice,valeur));boutons.append(bouton);}aide.append(boutons);bloc.append(aide);return bloc;}
+function validerReponse(){const session=sessionCourante;if(!session||session.reponses[session.indice])return;const question=session.questions[session.indice],texte=element('reponse').value;session.reponses[session.indice]={texte,...analyser(question,texte),date:Date.now(),rectifie:false};if(session.mode==='examen'){if(session.indice===session.questions.length-1){session.reponses.forEach((_,indice)=>appliquerVerdict(indice));afficherBilan();}else{session.indice++;afficherQuestion();}}else{appliquerVerdict(session.indice);element('reponse').readOnly=true;element('retour').replaceChildren(construireCorrection(session.indice));element('valider').hidden=true;element('suivant').hidden=false;element('suivant').textContent=session.indice===session.questions.length-1?'Voir le bilan →':'Question suivante →';}}
+function afficherBilan(){element('session').hidden=true;element('bilan').hidden=false;const session=sessionCourante,bonnes=session.reponses.filter(r=>r.correcte).length;element('score').textContent=`${bonnes} / ${session.questions.length}`;element('resume-bilan').textContent=`${session.questions.length-bonnes} réponse(s) à retravailler · ${session.questions.filter(q=>acquise(etat(q.numero))).length} question(s) de cette session acquise(s). Progression enregistrée.`;element('reprendre-erreurs').disabled=bonnes===session.questions.length;element('corrections').replaceChildren(creer('h2','Relecture de tes réponses'));session.questions.forEach((question,indice)=>{const bloc=creer('article',undefined,'relecture');bloc.append(creer('h3',`n° ${question.numero} · ${question.question}`),creer('blockquote',session.reponses[indice].texte||'(Réponse vide)'),construireCorrection(indice));element('corrections').append(bloc);});}
+function exporter(){const fichier=new Blob([JSON.stringify(sauvegarde(),null,2)],{type:'application/json;charset=utf-8'}),adresse=URL.createObjectURL(fichier),lien=creer('a');lien.href=adresse;lien.download='progression-virtualisation-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(lien);lien.click();lien.remove();setTimeout(()=>URL.revokeObjectURL(adresse),1000);notifier('Export de progression créé.');}
+async function importerFichier(evenement){const fichier=evenement.target.files[0];evenement.target.value='';if(!fichier)return;try{if(fichier.size>2000000)throw Error('Fichier trop volumineux (2 Mo maximum).');const donnees=JSON.parse(await fichier.text()),nouvelle=validerDonnees(donnees);if(!confirm('Remplacer la progression actuelle par ce fichier ? Exporte d’abord ta progression si tu veux la conserver.'))return;progression=nouvelle;enregistrer();afficherAccueil();notifier('Progression importée.');}catch(erreur){notifier('Import refusé : '+(erreur instanceof SyntaxError?'JSON illisible.':erreur.message));}}
+function changerApparence(valeur){document.documentElement.dataset.apparence=valeur;element('apparence').textContent=valeur==='sombre'?'☀ Clair':'☾ Sombre';element('apparence').setAttribute('aria-label',valeur==='sombre'?'Activer le thème clair':'Activer le thème sombre');try{localStorage.setItem(cleApparence,valeur);}catch{}}
+for(const theme of themes){const option=creer('option',theme);option.value=theme;element('theme').append(option);}
+element('selection').addEventListener('change',mettreEffectif);element('theme').addEventListener('change',mettreEffectif);element('recherche').addEventListener('input',mettreEffectif);
+element('commencer').addEventListener('click',()=>commencer());element('valider').addEventListener('click',validerReponse);element('suivant').addEventListener('click',()=>{if(sessionCourante.indice===sessionCourante.questions.length-1){afficherBilan();window.scrollTo(0,0);}else{sessionCourante.indice++;afficherQuestion();}});
+element('quitter').addEventListener('click',()=>{const examen=sessionCourante.mode==='examen';if(confirm(examen?'Abandonner cet examen ? Les réponses ne seront pas enregistrées.':'Quitter ? Les verdicts déjà validés restent enregistrés.')){sessionCourante=null;afficherAccueil();window.scrollTo(0,0);}});
+element('retour-accueil').addEventListener('click',()=>{sessionCourante=null;afficherAccueil();window.scrollTo(0,0);});element('reprendre-erreurs').addEventListener('click',()=>{const erreurs=sessionCourante.questions.filter((q,indice)=>!sessionCourante.reponses[indice].correcte);commencer(erreurs);});
+element('exporter').addEventListener('click',exporter);element('importer').addEventListener('click',()=>element('fichier').click());element('fichier').addEventListener('change',importerFichier);element('reinitialiser').addEventListener('click',()=>{if(confirm('Effacer toute la progression de ce navigateur ? Exporte-la avant de continuer si nécessaire.')){progression={};enregistrer();afficherAccueil();notifier('Progression réinitialisée.');}});
+element('apparence').addEventListener('click',()=>changerApparence(document.documentElement.dataset.apparence==='sombre'?'clair':'sombre'));
+window.addEventListener('beforeunload',evenement=>{if(sessionCourante&&sessionCourante.mode==='examen'&&element('bilan').hidden){evenement.preventDefault();evenement.returnValue='';}});
+let apparenceInitiale=matchMedia('(prefers-color-scheme: dark)').matches?'sombre':'clair';try{const valeur=localStorage.getItem(cleApparence);if(['clair','sombre'].includes(valeur))apparenceInitiale=valeur;}catch{}changerApparence(apparenceInitiale);charger();afficherAccueil();
+</script>
+</body></html>
